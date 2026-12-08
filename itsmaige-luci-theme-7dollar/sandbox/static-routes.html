@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-darkmode="false"><head>
+		<meta charset="utf-8">
+		<title>CR6608 - LuCI</title>
+			<script>
+				var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)'),
+				    rootElement = document.querySelector(':root'),
+				    setDarkMode = function(match) { rootElement.setAttribute('data-darkmode', match.matches) };
+
+				mediaQuery.addEventListener('change', setDarkMode);
+				setDarkMode(mediaQuery);
+			</script>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="assets/luci-static/bootstrap/cascade.css?v=26.301.70438~aa4865e">
+		<link rel="stylesheet" media="only screen and (max-device-width: 854px)" href="assets/luci-static/bootstrap/mobile.css?v=26.301.70438~aa4865e">
+		<link rel="icon" href="assets/luci-static/bootstrap/logo_48.png" sizes="48x48">
+		<link rel="icon" href="assets/luci-static/bootstrap/logo.svg" sizes="any">
+		<script src="/cgi-bin/luci/admin/translations/en"></script>
+		
+	</head>
+
+	<body class="lang_en " data-page="admin-network-routes">
+		<header>
+			<a class="brand" href="/">CR6608</a>
+			<ul class="nav" id="topmenu" style=""><li class="dropdown"><a class="menu" href="#">Status</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/overview">Overview</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/routes">Routing</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/nftables">Firewall</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/logs">System Log</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/processes">Processes</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/channel_analysis">Channel Analysis</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/realtime">Realtime Graphs</a></li></ul></li><li class="dropdown"><a class="menu" href="#">System</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/system">System</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/admin">Administration</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/package-manager">Software</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/startup">Startup</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/crontab">Scheduled Tasks</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/flash">Backup / Flash Firmware</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/reboot">Reboot</a></li></ul></li><li class="dropdown"><a class="menu" href="#">Services</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/ddns">Dynamic DNS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/wol">Wake on LAN</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/upnp">UPnP IGD &amp; PCP</a></li></ul></li><li class="dropdown"><a class="menu" href="#">Network</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/network">Interfaces</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/wireless">Wireless</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/routes">Routing</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/dhcp">DHCP and DNS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/diagnostics">Diagnostics</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/sqm">SQM QoS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/firewall">Firewall</a></li></ul></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/logout">Log out</a></li></ul>
+			<div id="indicators" class="pull-right"><span data-indicator="media_error" data-clickable="true" data-style="active">Theme fallback</span></div>
+		</header>
+
+		<div id="maincontent" class="container">
+
+
+			<noscript>
+				<div class="alert-message warning">
+					<h4>JavaScript required!</h4>
+					<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+				</div>
+			</noscript>
+
+			<div id="tabmenu" style="display:none"></div>
+
+<script>
+	L = new LuCI({ "media": "\/luci-static\/bootstrap", "resource": "\/luci-static\/resources", "scriptname": "\/cgi-bin\/luci", "pathinfo": "\/admin\/network\/routes", "documentroot": "\/www", "requestpath": [ "admin", "network", "routes" ], "dispatchpath": [ "admin", "network", "routes" ], "pollinterval": 5, "ubuspath": "\/ubus\/", "sessionid": "bff9f66f3b0778da20c58e8832ece904", "token": "39057be803f34ffa25d44333cb815a2e", "nodespec": { "satisfied": true, "action": { "type": "view", "path": "network\/routes" }, "depends": { "acl": [ "luci-mod-network-config" ] }, "order": 30, "title": "Routing", "readonly": false }, "apply_rollback": 90, "apply_holdoff": 4, "apply_timeout": 5, "apply_display": 1.5, "rollback_token": null });
+</script>
+
+<div id="view"><div id="cbi-network" class="cbi-map" data-idref="3773ea5"><h2 name="content">Routing</h2><div class="cbi-map-descr">Routing defines over which interface and gateway a certain host or network can be reached.<br>Routes go in routing tables and define the specific path to reach destinations.<br>Rules determine which routing table to use, based on conditions like source address or interface.</div><ul class="cbi-tabmenu"><li class="cbi-tab" data-tab="route"><a href="#">Static IPv4 Routes</a></li><li class="cbi-tab-disabled" data-tab="route6"><a href="#">Static IPv6 Routes</a></li><li class="cbi-tab-disabled" data-tab="rule"><a href="#">IPv4 Rules</a></li><li class="cbi-tab-disabled" data-tab="rule6"><a href="#">IPv6 Rules</a></li></ul><div class="cbi-map-tabbed" data-initialized="true"><div id="cbi-network-route" class="cbi-section cbi-tblsection" data-tab="route" data-tab-title="Static IPv4 Routes" data-idref="46a0796" data-tab-active="true"><h3>Static IPv4 Routes</h3><table class="table cbi-section-table" data-action-col-width="243"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Target</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Gateway</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Metric</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Table</th><th class="th cbi-section-table-cell" data-widget="CBI.FlagValue" data-sortable-row="">Disable</th><th class="th cbi-section-table-cell cbi-section-actions" style="min-width: 243px; width: 243px;"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr id="cbi-network-cfg08c8b4" class="tr cbi-section-table-row" data-sid="cfg08c8b4" data-section-id="cfg08c8b4"><td class="td cbi-value-field" data-title="Interface" data-description="Specifies the logical interface name of the parent (or master) interface this route belongs to" data-name="interface" data-widget="CBI.DummyValue"><span class="ifacebadge">lan: <img title="Bridge: &quot;br-lan&quot;" src="assets/luci-static/resources/icons/bridge.svg"></span></td><td class="td cbi-value-field" data-title="Target" data-description="Network address" data-name="target" data-widget="CBI.DummyValue">10.10.0.0/24</td><td class="td cbi-value-field" data-title="Gateway" data-description="Specifies the network gateway. If omitted, the gateway from the parent interface is taken if any, otherwise creates a link scope route. If set to 0.0.0.0 no gateway will be specified for the route" data-name="gateway" data-widget="CBI.DummyValue">192.168.1.254</td><td class="td cbi-value-field" data-title="Metric" data-description="Ordinal: routes with the lowest metric match first" data-name="metric" data-widget="CBI.DummyValue"><em>auto</em></td><td class="td cbi-value-field" data-title="Table" data-description="Routing table into which to insert this rule.
+A numeric table index, or symbol alias declared in /etc/iproute2/rt_tables. Special aliases local (255), main (254) and default (253) are also valid
+Only interfaces using this table (via override) will use this route." data-name="table" data-widget="CBI.DummyValue"><em>auto</em></td><td class="td cbi-value-field" data-title="Disable" data-description="" data-name="disabled" data-widget="CBI.FlagValue" data-idref="c954ef5d"><div id="cbi-network-cfg08c8b4-disabled" data-index="0" data-depends="[]" data-field="cbid.network.cfg08c8b4.disabled"><div id="cbid.network.cfg08c8b4.disabled" class="cbi-checkbox" data-idref="110ddc9b"><input id="cba594a549" type="checkbox" value="1" data-widget-id="widget.cbid.network.cfg08c8b4.disabled" style=""><label for="cba594a549"></label></div></div></td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 243px; width: 243px;"><div><button title="Drag to reorder" class="cbi-button drag-handle center" style="cursor:move; user-select:none; -webkit-user-select:none; display:inline-block;" draggable="true">☰</button><button title="Edit" class="btn cbi-button cbi-button-edit">Edit</button><button title="Clone⿻" class="btn cbi-button cbi-button-neutral">Clone⿻</button><button title="Delete" class="btn cbi-button cbi-button-remove">Delete</button></div></td></tr><tr id="cbi-network-cfg09c8b4" class="tr cbi-section-table-row" data-sid="cfg09c8b4" data-section-id="cfg09c8b4"><td class="td cbi-value-field" data-title="Interface" data-description="Specifies the logical interface name of the parent (or master) interface this route belongs to" data-name="interface" data-widget="CBI.DummyValue"><span class="ifacebadge">wan: <img title="Ethernet Adapter: &quot;wan&quot;" src="assets/luci-static/resources/icons/ethernet.svg"></span></td><td class="td cbi-value-field" data-title="Target" data-description="Network address" data-name="target" data-widget="CBI.DummyValue">172.16.0.0/16</td><td class="td cbi-value-field" data-title="Gateway" data-description="Specifies the network gateway. If omitted, the gateway from the parent interface is taken if any, otherwise creates a link scope route. If set to 0.0.0.0 no gateway will be specified for the route" data-name="gateway" data-widget="CBI.DummyValue">203.0.113.1</td><td class="td cbi-value-field" data-title="Metric" data-description="Ordinal: routes with the lowest metric match first" data-name="metric" data-widget="CBI.DummyValue"><em>auto</em></td><td class="td cbi-value-field" data-title="Table" data-description="Routing table into which to insert this rule.
+A numeric table index, or symbol alias declared in /etc/iproute2/rt_tables. Special aliases local (255), main (254) and default (253) are also valid
+Only interfaces using this table (via override) will use this route." data-name="table" data-widget="CBI.DummyValue"><em>auto</em></td><td class="td cbi-value-field" data-title="Disable" data-description="" data-name="disabled" data-widget="CBI.FlagValue" data-idref="7efced2b"><div id="cbi-network-cfg09c8b4-disabled" data-index="0" data-depends="[]" data-field="cbid.network.cfg09c8b4.disabled"><div id="cbid.network.cfg09c8b4.disabled" class="cbi-checkbox" data-idref="b48234c"><input id="cba639e105" type="checkbox" value="1" data-widget-id="widget.cbid.network.cfg09c8b4.disabled" style=""><label for="cba639e105"></label></div></div></td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 243px; width: 243px;"><div><button title="Drag to reorder" class="cbi-button drag-handle center" style="cursor:move; user-select:none; -webkit-user-select:none; display:inline-block;" draggable="true">☰</button><button title="Edit" class="btn cbi-button cbi-button-edit">Edit</button><button title="Clone⿻" class="btn cbi-button cbi-button-neutral">Clone⿻</button><button title="Delete" class="btn cbi-button cbi-button-remove">Delete</button></div></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add" title="Add">Add</button></div></div><div id="cbi-network-route6" class="cbi-section cbi-tblsection" data-tab="route6" data-tab-title="Static IPv6 Routes" data-idref="e42cd820"><h3>Static IPv6 Routes</h3><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Target</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Gateway</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Metric</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Table</th><th class="th cbi-section-table-cell" data-widget="CBI.FlagValue" data-sortable-row="">Disable</th><th class="th cbi-section-table-cell cbi-section-actions"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr class="tr cbi-section-table-row placeholder"><td class="td"><em>This section contains no values yet</em></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add" title="Add">Add</button></div></div><div id="cbi-network-rule" class="cbi-section cbi-tblsection" data-tab="rule" data-tab-title="IPv4 Rules" data-idref="7a45e27a"><h3>IPv4 Rules</h3><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Priority</th><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Incoming interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Source</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">IP Protocol</th><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Outgoing interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Destination</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Table</th><th class="th cbi-section-table-cell" data-widget="CBI.FlagValue" data-sortable-row="">Disable</th><th class="th cbi-section-table-cell cbi-section-actions"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr class="tr cbi-section-table-row placeholder"><td class="td"><em>This section contains no values yet</em></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add" title="Add">Add</button></div></div><div id="cbi-network-rule6" class="cbi-section cbi-tblsection" data-tab="rule6" data-tab-title="IPv6 Rules" data-idref="84f3e294"><h3>IPv6 Rules</h3><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Priority</th><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Incoming interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Source</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">IP Protocol</th><th class="th cbi-section-table-cell" data-widget="CBI.NetworkSelect" data-sortable-row="">Outgoing interface</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Destination</th><th class="th cbi-section-table-cell" data-widget="CBI.Value" data-sortable-row="">Table</th><th class="th cbi-section-table-cell" data-widget="CBI.FlagValue" data-sortable-row="">Disable</th><th class="th cbi-section-table-cell cbi-section-actions"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr class="tr cbi-section-table-row placeholder"><td class="td"><em>This section contains no values yet</em></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add" title="Add">Add</button></div></div></div></div><div class="cbi-page-actions"><div class="cbi-dropdown btn cbi-button cbi-button-apply important" tabindex="0" data-idref="ebcb6ed2"><ul tabindex="-1"><li data-value="0" selected="" display="0">Save &amp; Apply</li><li data-value="1">Apply unchecked</li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" value="0" style=""></div></div> <button class="cbi-button cbi-button-save">Save</button> <button class="cbi-button cbi-button-reset">Reset</button></div></div>
+
+
+	<script>
+		L.require('ui').then(function(ui) {
+			ui.showIndicator('media_error', _('Theme fallback'), function(ev) {
+				ui.showModal(_('Error loading theme'), [
+					E('p', [
+						_('A fallback is used since the configured theme failed to load with the error below.')
+					]),
+					E('hr'),
+					E('div', { 'style': 'white-space:pre-line' }, "Unable to compile 'themes/7dollar/header' as ucode template: \n\t\t<div class=\"exception\">\n\t\t\t<div class=\"message\">Unable to compile source file '/usr/share/ucode/luci/template/themes/7dollar/header.ut':\n\t\t\t<div class=\"exception\">\n\t\t\t\t<div class=\"message\">Syntax error: Unable to resolve path for module 'luci.7dollar'</div>\n\t\t\t\t<pre class=\"context\">In line 8, byte 52:\n\n `    import { model as boardModel } from 'luci.7dollar';`\n  Near here --------------------------------------------^</pre>\n\t\t\t</div></div>\n\t\t\t<pre class=\"context\">In [anonymous function](), file /usr/share/ucode/luci/runtime.uc, line 95, byte 45:\n  called from function [anonymous function] (/usr/share/ucode/luci/runtime.uc:158:65)\n  called from function [anonymous function] (/usr/share/ucode/luci/dispatcher.uc:895:3)\n  called from anonymous function (/www/cgi-bin/luci:39:13)\n\n `                loadfile(ucode_path, { raw_mode: false });`\n  Near here ----------------------------------------------^</pre>\n\t\t</div>"),
+					E('div', { 'class': 'right' }, [
+						E('button', { 'class': 'btn cbi-button', 'click': ui.hideModal }, _('Dismiss'))
+					])
+				]);
+			});
+		});
+	</script>
+
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">
+					LuCI openwrt-24.10 branch (26.301.70438~aa4865e)</a>
+				/
+				<a href="https://openwrt.org/" target="_blank" rel="noreferrer">
+					OpenWrt 24.10-SNAPSHOT (r29306-34fa4b1af5)</a>
+			</span>
+			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"><li class="active"><a href="#" data-orig-href="/cgi-bin/luci/admin">Administration</a></li></ul>
+		</footer>
+		<script>L.require('menu-bootstrap')</script>
+	
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div><script>
+try { history.pushState = () => {}; history.replaceState = () => {}; } catch {}
+window.fetch = async () => new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
+window.L = window.L || {
+  env: { requestpath: [], mediaurlbase: "assets/luci-static" },
+  uci: { get: () => null, sections: () => [], load: async () => ({}) },
+  rpc: { declare: () => async () => ({}) },
+  ui: { addNotification: (t, m) => console.log(t, m) }
+};
+const ROUTES = {"/admin/status/overview":"mobile-menu","/admin/status/routes":"routes","/admin/status/logs":"syslog","/admin/status/processes":"processes","/admin/status/realtime":"realtime","/admin/network/network":"iface-modal","/admin/network/wireless":"wireless","/admin/network/dhcp":"dhcp","/admin/network/hosts":"hosts","/admin/network/routes":"static-routes","/admin/network/firewall":"firewall","/admin/network/firewall/forwards":"fw-forwards","/admin/network/firewall/rules":"fw-rules","/admin/network/sqm":"sqm","/admin/network/diagnostics":"diagnostics","/admin/system/system":"dropdown","/admin/system/admin":"admin","/admin/system/package-manager":"packages","/admin/system/startup":"startup","/admin/system/crontab":"crontab","/admin/system/flash":"flash","/admin/services/upnp":"upnp","/admin/services/ddns":"ddns","/admin/services/wol":"wol"};
+function resolvePage(href) {
+  if (!href) return null;
+  for (const [r, targetId] of Object.entries(ROUTES)) {
+    if (href.endsWith(r)) return targetId;
+  }
+  if (href.endsWith("/logout")) return "login";
+  return null;
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[href], [data-orig-href]");
+  if (link) {
+    const orig = link.getAttribute("data-orig-href") || link.getAttribute("href") || "";
+    const targetId = resolvePage(orig);
+    e.preventDefault();
+    e.stopPropagation();
+    if (targetId) {
+      window.parent.postMessage({ type: "nav-page", id: targetId }, "*");
+      location.href = targetId + ".html";
+    } else {
+      // Mở menu con nếu click vào mục cha trên thanh điều hướng
+      const parentLi = link.closest("li");
+      if (parentLi) parentLi.classList.toggle("active");
+    }
+    return;
+  }
+  const tab = e.target.closest(".tabs > li, .cbi-tabmenu > li");
+  if (tab && tab.parentElement) {
+    e.preventDefault();
+    [...tab.parentElement.children].forEach(li => li.classList.remove("active", "cbi-tab"));
+    tab.classList.add("active", "cbi-tab");
+    const idx = [...tab.parentElement.children].indexOf(tab);
+    const box = tab.closest(".cbi-map, .cbi-section, #maincontent");
+    const panes = box ? box.querySelectorAll("[data-tab]") : [];
+    panes.forEach((p, i) => p.style.display = i === idx ? "block" : "none");
+  }
+  const toggle = e.target.closest(".menu-toggle, .showSide, #menu-toggle, [aria-label*=\"menu\" i]");
+  if (toggle) {
+    e.preventDefault();
+    document.body.classList.toggle("menu-open");
+    const nav = document.querySelector(".main-left, nav, aside, .nav");
+    if (nav) nav.classList.toggle("active");
+  }
+}, true);
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "set-scheme") {
+    document.documentElement.setAttribute("data-theme", e.data.scheme);
+    document.documentElement.style.colorScheme = e.data.scheme;
+  }
+});
+</script></body></html>

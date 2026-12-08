@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-darkmode="false"><head>
+		<meta charset="utf-8">
+		<title>CR6608 - LuCI</title>
+			<script>
+				var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)'),
+				    rootElement = document.querySelector(':root'),
+				    setDarkMode = function(match) { rootElement.setAttribute('data-darkmode', match.matches) };
+
+				mediaQuery.addEventListener('change', setDarkMode);
+				setDarkMode(mediaQuery);
+			</script>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="assets/luci-static/bootstrap/cascade.css?v=26.301.70438~aa4865e">
+		<link rel="stylesheet" media="only screen and (max-device-width: 854px)" href="assets/luci-static/bootstrap/mobile.css?v=26.301.70438~aa4865e">
+		<link rel="icon" href="assets/luci-static/bootstrap/logo_48.png" sizes="48x48">
+		<link rel="icon" href="assets/luci-static/bootstrap/logo.svg" sizes="any">
+		<script src="/cgi-bin/luci/admin/translations/en"></script>
+		
+	</head>
+
+	<body class="lang_en " data-page="admin-status-realtime-load">
+		<header>
+			<a class="brand" href="/">CR6608</a>
+			<ul class="nav" id="topmenu" style=""><li class="dropdown"><a class="menu" href="#">Status</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/overview">Overview</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/routes">Routing</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/nftables">Firewall</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/logs">System Log</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/processes">Processes</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/channel_analysis">Channel Analysis</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/realtime">Realtime Graphs</a></li></ul></li><li class="dropdown"><a class="menu" href="#">System</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/system">System</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/admin">Administration</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/package-manager">Software</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/startup">Startup</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/crontab">Scheduled Tasks</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/flash">Backup / Flash Firmware</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/reboot">Reboot</a></li></ul></li><li class="dropdown"><a class="menu" href="#">Services</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/ddns">Dynamic DNS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/wol">Wake on LAN</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/upnp">UPnP IGD &amp; PCP</a></li></ul></li><li class="dropdown"><a class="menu" href="#">Network</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/network">Interfaces</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/wireless">Wireless</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/routes">Routing</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/dhcp">DHCP and DNS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/diagnostics">Diagnostics</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/sqm">SQM QoS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/firewall">Firewall</a></li></ul></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/logout">Log out</a></li></ul>
+			<div id="indicators" class="pull-right"><span data-indicator="media_error" data-clickable="true" data-style="active">Theme fallback</span><span data-indicator="poll-status" data-clickable="true" data-style="active">Refreshing</span></div>
+		</header>
+
+		<div id="maincontent" class="container">
+
+
+			<noscript>
+				<div class="alert-message warning">
+					<h4>JavaScript required!</h4>
+					<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+				</div>
+			</noscript>
+
+			<div id="tabmenu" style=""><ul class="tabs"><li class="tabmenu-item-load  active"><a href="#" data-orig-href="/cgi-bin/luci/admin/status/realtime/load">Load</a></li><li class="tabmenu-item-bandwidth "><a href="#" data-orig-href="/cgi-bin/luci/admin/status/realtime/bandwidth">Bandwidth</a></li><li class="tabmenu-item-wireless "><a href="#" data-orig-href="/cgi-bin/luci/admin/status/realtime/wireless">Wireless</a></li><li class="tabmenu-item-connections "><a href="#" data-orig-href="/cgi-bin/luci/admin/status/realtime/connections">Connections</a></li></ul></div>
+
+<script>
+	L = new LuCI({ "media": "\/luci-static\/bootstrap", "resource": "\/luci-static\/resources", "scriptname": "\/cgi-bin\/luci", "pathinfo": "\/admin\/status\/realtime", "documentroot": "\/www", "requestpath": [ "admin", "status", "realtime", "load" ], "dispatchpath": [ "admin", "status", "realtime", "load" ], "pollinterval": 5, "ubuspath": "\/ubus\/", "sessionid": "bff9f66f3b0778da20c58e8832ece904", "token": "39057be803f34ffa25d44333cb815a2e", "nodespec": { "satisfied": true, "action": { "type": "view", "path": "status\/load" }, "order": 1, "title": "Load", "readonly": true }, "apply_rollback": 90, "apply_holdoff": 4, "apply_timeout": 5, "apply_display": 1.5, "rollback_token": null });
+</script>
+
+<div id="view"><div class="cbi-map" id="map"><h2>System load</h2><div class="cbi-map-descr">Load Average is a metric that is used by Linux to keep track of system resources.</div><div class="cbi-section"><div style="width:100%;height:300px;border:1px solid #000;background:#fff"><svg width="100%" height="100%" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<polyline id="load01" points="0,298 0,298 5,298 10,298 15,298 20,298 25,298 30,298 35,298 40,298 45,298 50,298 55,298 60,298 65,298 70,298 75,298 80,298 85,298 90,298 95,298 100,298 105,298 110,298 115,298 120,298 125,298 130,298 135,298 140,298 145,298 150,298 155,298 160,298 165,298 170,298 175,298 180,298 185,298 190,298 195,298 200,298 205,298 210,298 215,298 220,298 225,298 230,298 235,298 240,298 245,298 250,298 255,298 260,298 265,298 270,298 275,298 280,298 285,298 290,298 295,298 300,298 305,298 310,298 315,298 320,298 325,298 330,298 335,298 340,298 345,298 350,298 355,298 360,298 365,298 370,298 375,298 380,298 385,298 390,298 395,298 400,298 405,298 410,298 415,298 420,298 425,298 430,298 435,298 440,298 445,298 450,298 455,298 460,298 465,298 470,298 475,298 480,298 485,298 490,298 495,298 500,298 505,298 510,298 515,298 520,298 525,298 530,298 535,298 540,298 545,298 550,298 555,298 560,298 565,298 570,298 575,298 580,298 585,298 590,298 595,298 600,298 605,298 610,298 615,298 620,298 625,298 630,298 635,298 640,298 645,298 650,298 655,298 660,298 665,298 670,298 675,298 680,298 685,298 690,298 695,298 700,298 705,298 710,298 715,298 720,298 725,298 730,298 735,298 740,298 745,298 750,298 755,298 760,298 765,298 770,298 775,298 780,298 785,298 790,298 795,298 800,298 805,298 810,298 815,298 820,298 825,298 830,298 835,298 840,298 845,298 850,298 855,298 860,298 865,298 870,298 875,298 880,298 885,298 890,298 895,298 900,298 905,298 910,298 915,298 920,298 925,138 930,138 938,138 938,298" style="fill:#ff0000;fill-opacity:0.4;stroke:#ff0000;stroke-width:1"></polyline>
+	<polyline id="load05" points="0,298 0,298 5,298 10,298 15,298 20,298 25,298 30,298 35,298 40,298 45,298 50,298 55,298 60,298 65,298 70,298 75,298 80,298 85,298 90,298 95,298 100,298 105,298 110,298 115,298 120,298 125,298 130,298 135,298 140,298 145,298 150,298 155,298 160,298 165,298 170,298 175,298 180,298 185,298 190,298 195,298 200,298 205,298 210,298 215,298 220,298 225,298 230,298 235,298 240,298 245,298 250,298 255,298 260,298 265,298 270,298 275,298 280,298 285,298 290,298 295,298 300,298 305,298 310,298 315,298 320,298 325,298 330,298 335,298 340,298 345,298 350,298 355,298 360,298 365,298 370,298 375,298 380,298 385,298 390,298 395,298 400,298 405,298 410,298 415,298 420,298 425,298 430,298 435,298 440,298 445,298 450,298 455,298 460,298 465,298 470,298 475,298 480,298 485,298 490,298 495,298 500,298 505,298 510,298 515,298 520,298 525,298 530,298 535,298 540,298 545,298 550,298 555,298 560,298 565,298 570,298 575,298 580,298 585,298 590,298 595,298 600,298 605,298 610,298 615,298 620,298 625,298 630,298 635,298 640,298 645,298 650,298 655,298 660,298 665,298 670,298 675,298 680,298 685,298 690,298 695,298 700,298 705,298 710,298 715,298 720,298 725,298 730,298 735,298 740,298 745,298 750,298 755,298 760,298 765,298 770,298 775,298 780,298 785,298 790,298 795,298 800,298 805,298 810,298 815,298 820,298 825,298 830,298 835,298 840,298 845,298 850,298 855,298 860,298 865,298 870,298 875,298 880,298 885,298 890,298 895,298 900,298 905,298 910,298 915,298 920,298 925,248 930,248 938,248 938,298" style="fill:#ff6600;fill-opacity:0.4;stroke:#ff6600;stroke-width:1"></polyline>
+	<polyline id="load15" points="0,298 0,298 5,298 10,298 15,298 20,298 25,298 30,298 35,298 40,298 45,298 50,298 55,298 60,298 65,298 70,298 75,298 80,298 85,298 90,298 95,298 100,298 105,298 110,298 115,298 120,298 125,298 130,298 135,298 140,298 145,298 150,298 155,298 160,298 165,298 170,298 175,298 180,298 185,298 190,298 195,298 200,298 205,298 210,298 215,298 220,298 225,298 230,298 235,298 240,298 245,298 250,298 255,298 260,298 265,298 270,298 275,298 280,298 285,298 290,298 295,298 300,298 305,298 310,298 315,298 320,298 325,298 330,298 335,298 340,298 345,298 350,298 355,298 360,298 365,298 370,298 375,298 380,298 385,298 390,298 395,298 400,298 405,298 410,298 415,298 420,298 425,298 430,298 435,298 440,298 445,298 450,298 455,298 460,298 465,298 470,298 475,298 480,298 485,298 490,298 495,298 500,298 505,298 510,298 515,298 520,298 525,298 530,298 535,298 540,298 545,298 550,298 555,298 560,298 565,298 570,298 575,298 580,298 585,298 590,298 595,298 600,298 605,298 610,298 615,298 620,298 625,298 630,298 635,298 640,298 645,298 650,298 655,298 660,298 665,298 670,298 675,298 680,298 685,298 690,298 695,298 700,298 705,298 710,298 715,298 720,298 725,298 730,298 735,298 740,298 745,298 750,298 755,298 760,298 765,298 770,298 775,298 780,298 785,298 790,298 795,298 800,298 805,298 810,298 815,298 820,298 825,298 830,298 835,298 840,298 845,298 850,298 855,298 860,298 865,298 870,298 875,298 880,298 885,298 890,298 895,298 900,298 905,298 910,298 915,298 920,298 925,281 930,281 938,281 938,298" style="fill:#ffaa00;fill-opacity:0.4;stroke:#ffaa00;stroke-width:1"></polyline>
+
+	<line x1="0" y1="25%" x2="100%" y2="25%" style="stroke:black;stroke-width:0.1"></line>
+	<text id="label_75" x="20" y="24%" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">0.75</text>
+
+	<line x1="0" y1="50%" x2="100%" y2="50%" style="stroke:black;stroke-width:0.1"></line>
+	<text id="label_50" x="20" y="49%" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">0.50</text>
+
+	<line x1="0" y1="75%" x2="100%" y2="75%" style="stroke:black;stroke-width:0.1"></line>
+	<text id="label_25" x="20" y="74%" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">0.25</text>
+<line x1="38" y1="0" x2="38" y2="100%" style="stroke:black;stroke-width:0.1"></line><text x="43" y="15" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">3m</text><line x1="338" y1="0" x2="338" y2="100%" style="stroke:black;stroke-width:0.1"></line><text x="343" y="15" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">2m</text><line x1="638" y1="0" x2="638" y2="100%" style="stroke:black;stroke-width:0.1"></line><text x="643" y="15" style="fill:#eee; font-size:9pt; font-family:sans-serif; text-shadow:1px 1px 1px #000">1m</text></svg></div><div class="right"><small id="scale">(3 minute window, 3 second interval)</small></div><br><table class="table" style="width:100%;table-layout:fixed"><tr class="tr"><td class="td right top"><strong style="border-bottom:2px solid #f00">1 Minute Load:</strong></td><td class="td" id="lb_load01_cur">0.54</td><td class="td right top"><strong>Average:</strong></td><td class="td" id="lb_load01_avg">0.36</td><td class="td right top"><strong>Peak:</strong></td><td class="td" id="lb_load01_peak">0.54</td></tr><tr class="tr"><td class="td right top"><strong style="border-bottom:2px solid #f60">5 Minute Load:</strong></td><td class="td" id="lb_load05_cur">0.17</td><td class="td right top"><strong>Average:</strong></td><td class="td" id="lb_load05_avg">0.11</td><td class="td right top"><strong>Peak:</strong></td><td class="td" id="lb_load05_peak">0.17</td></tr><tr class="tr"><td class="td right top"><strong style="border-bottom:2px solid #fa0">15 Minute Load:</strong></td><td class="td" id="lb_load15_cur">0.06</td><td class="td right top"><strong>Average:</strong></td><td class="td" id="lb_load15_avg">0.04</td><td class="td right top"><strong>Peak:</strong></td><td class="td" id="lb_load15_peak">0.06</td></tr></table></div></div></div>
+
+
+	<script>
+		L.require('ui').then(function(ui) {
+			ui.showIndicator('media_error', _('Theme fallback'), function(ev) {
+				ui.showModal(_('Error loading theme'), [
+					E('p', [
+						_('A fallback is used since the configured theme failed to load with the error below.')
+					]),
+					E('hr'),
+					E('div', { 'style': 'white-space:pre-line' }, "Unable to compile 'themes/7dollar/header' as ucode template: \n\t\t<div class=\"exception\">\n\t\t\t<div class=\"message\">Unable to compile source file '/usr/share/ucode/luci/template/themes/7dollar/header.ut':\n\t\t\t<div class=\"exception\">\n\t\t\t\t<div class=\"message\">Syntax error: Unable to resolve path for module 'luci.7dollar'</div>\n\t\t\t\t<pre class=\"context\">In line 8, byte 52:\n\n `    import { model as boardModel } from 'luci.7dollar';`\n  Near here --------------------------------------------^</pre>\n\t\t\t</div></div>\n\t\t\t<pre class=\"context\">In [anonymous function](), file /usr/share/ucode/luci/runtime.uc, line 95, byte 45:\n  called from function [anonymous function] (/usr/share/ucode/luci/runtime.uc:158:65)\n  called from function [anonymous function] (/usr/share/ucode/luci/dispatcher.uc:895:3)\n  called from anonymous function (/www/cgi-bin/luci:39:13)\n\n `                loadfile(ucode_path, { raw_mode: false });`\n  Near here ----------------------------------------------^</pre>\n\t\t</div>"),
+					E('div', { 'class': 'right' }, [
+						E('button', { 'class': 'btn cbi-button', 'click': ui.hideModal }, _('Dismiss'))
+					])
+				]);
+			});
+		});
+	</script>
+
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">
+					LuCI openwrt-24.10 branch (26.301.70438~aa4865e)</a>
+				/
+				<a href="https://openwrt.org/" target="_blank" rel="noreferrer">
+					OpenWrt 24.10-SNAPSHOT (r29306-34fa4b1af5)</a>
+			</span>
+			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"><li class="active"><a href="#" data-orig-href="/cgi-bin/luci/admin">Administration</a></li></ul>
+		</footer>
+		<script>L.require('menu-bootstrap')</script>
+	
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div><script>
+try { history.pushState = () => {}; history.replaceState = () => {}; } catch {}
+window.fetch = async () => new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
+window.L = window.L || {
+  env: { requestpath: [], mediaurlbase: "assets/luci-static" },
+  uci: { get: () => null, sections: () => [], load: async () => ({}) },
+  rpc: { declare: () => async () => ({}) },
+  ui: { addNotification: (t, m) => console.log(t, m) }
+};
+const ROUTES = {"/admin/status/overview":"mobile-menu","/admin/status/routes":"routes","/admin/status/logs":"syslog","/admin/status/processes":"processes","/admin/status/realtime":"realtime","/admin/network/network":"iface-modal","/admin/network/wireless":"wireless","/admin/network/dhcp":"dhcp","/admin/network/hosts":"hosts","/admin/network/routes":"static-routes","/admin/network/firewall":"firewall","/admin/network/firewall/forwards":"fw-forwards","/admin/network/firewall/rules":"fw-rules","/admin/network/sqm":"sqm","/admin/network/diagnostics":"diagnostics","/admin/system/system":"dropdown","/admin/system/admin":"admin","/admin/system/package-manager":"packages","/admin/system/startup":"startup","/admin/system/crontab":"crontab","/admin/system/flash":"flash","/admin/services/upnp":"upnp","/admin/services/ddns":"ddns","/admin/services/wol":"wol"};
+function resolvePage(href) {
+  if (!href) return null;
+  for (const [r, targetId] of Object.entries(ROUTES)) {
+    if (href.endsWith(r)) return targetId;
+  }
+  if (href.endsWith("/logout")) return "login";
+  return null;
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[href], [data-orig-href]");
+  if (link) {
+    const orig = link.getAttribute("data-orig-href") || link.getAttribute("href") || "";
+    const targetId = resolvePage(orig);
+    e.preventDefault();
+    e.stopPropagation();
+    if (targetId) {
+      window.parent.postMessage({ type: "nav-page", id: targetId }, "*");
+      location.href = targetId + ".html";
+    } else {
+      // Mở menu con nếu click vào mục cha trên thanh điều hướng
+      const parentLi = link.closest("li");
+      if (parentLi) parentLi.classList.toggle("active");
+    }
+    return;
+  }
+  const tab = e.target.closest(".tabs > li, .cbi-tabmenu > li");
+  if (tab && tab.parentElement) {
+    e.preventDefault();
+    [...tab.parentElement.children].forEach(li => li.classList.remove("active", "cbi-tab"));
+    tab.classList.add("active", "cbi-tab");
+    const idx = [...tab.parentElement.children].indexOf(tab);
+    const box = tab.closest(".cbi-map, .cbi-section, #maincontent");
+    const panes = box ? box.querySelectorAll("[data-tab]") : [];
+    panes.forEach((p, i) => p.style.display = i === idx ? "block" : "none");
+  }
+  const toggle = e.target.closest(".menu-toggle, .showSide, #menu-toggle, [aria-label*=\"menu\" i]");
+  if (toggle) {
+    e.preventDefault();
+    document.body.classList.toggle("menu-open");
+    const nav = document.querySelector(".main-left, nav, aside, .nav");
+    if (nav) nav.classList.toggle("active");
+  }
+}, true);
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "set-scheme") {
+    document.documentElement.setAttribute("data-theme", e.data.scheme);
+    document.documentElement.style.colorScheme = e.data.scheme;
+  }
+});
+</script></body></html>

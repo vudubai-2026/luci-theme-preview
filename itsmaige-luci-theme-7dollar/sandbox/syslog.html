@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-darkmode="false"><head>
+		<meta charset="utf-8">
+		<title>CR6608 - LuCI</title>
+			<script>
+				var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)'),
+				    rootElement = document.querySelector(':root'),
+				    setDarkMode = function(match) { rootElement.setAttribute('data-darkmode', match.matches) };
+
+				mediaQuery.addEventListener('change', setDarkMode);
+				setDarkMode(mediaQuery);
+			</script>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="assets/luci-static/bootstrap/cascade.css?v=26.301.70438~aa4865e">
+		<link rel="stylesheet" media="only screen and (max-device-width: 854px)" href="assets/luci-static/bootstrap/mobile.css?v=26.301.70438~aa4865e">
+		<link rel="icon" href="assets/luci-static/bootstrap/logo_48.png" sizes="48x48">
+		<link rel="icon" href="assets/luci-static/bootstrap/logo.svg" sizes="any">
+		<script src="/cgi-bin/luci/admin/translations/en"></script>
+		
+	</head>
+
+	<body class="lang_en " data-page="admin-status-logs-syslog">
+		<header>
+			<a class="brand" href="/">CR6608</a>
+			<ul class="nav" id="topmenu" style=""><li class="dropdown"><a class="menu" href="#">Status</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/overview">Overview</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/routes">Routing</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/nftables">Firewall</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/logs">System Log</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/processes">Processes</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/channel_analysis">Channel Analysis</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/realtime">Realtime Graphs</a></li></ul></li><li class="dropdown"><a class="menu" href="#">System</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/system">System</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/admin">Administration</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/package-manager">Software</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/startup">Startup</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/crontab">Scheduled Tasks</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/flash">Backup / Flash Firmware</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/reboot">Reboot</a></li></ul></li><li class="dropdown"><a class="menu" href="#">Services</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/ddns">Dynamic DNS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/wol">Wake on LAN</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/upnp">UPnP IGD &amp; PCP</a></li></ul></li><li class="dropdown"><a class="menu" href="#">Network</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/network">Interfaces</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/wireless">Wireless</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/routes">Routing</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/dhcp">DHCP and DNS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/diagnostics">Diagnostics</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/sqm">SQM QoS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/firewall">Firewall</a></li></ul></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/logout">Log out</a></li></ul>
+			<div id="indicators" class="pull-right"><span data-indicator="media_error" data-clickable="true" data-style="active">Theme fallback</span><span data-indicator="poll-status" data-clickable="true" data-style="active">Refreshing</span></div>
+		</header>
+
+		<div id="maincontent" class="container">
+
+
+			<noscript>
+				<div class="alert-message warning">
+					<h4>JavaScript required!</h4>
+					<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+				</div>
+			</noscript>
+
+			<div id="tabmenu" style=""><ul class="tabs"><li class="tabmenu-item-syslog  active"><a href="#" data-orig-href="/cgi-bin/luci/admin/status/logs/syslog">System Log</a></li><li class="tabmenu-item-dmesg "><a href="#" data-orig-href="/cgi-bin/luci/admin/status/logs/dmesg">Kernel Log</a></li></ul></div>
+
+<script>
+	L = new LuCI({ "media": "\/luci-static\/bootstrap", "resource": "\/luci-static\/resources", "scriptname": "\/cgi-bin\/luci", "pathinfo": "\/admin\/status\/logs", "documentroot": "\/www", "requestpath": [ "admin", "status", "logs", "syslog" ], "dispatchpath": [ "admin", "status", "logs", "syslog" ], "pollinterval": 5, "ubuspath": "\/ubus\/", "sessionid": "bff9f66f3b0778da20c58e8832ece904", "token": "39057be803f34ffa25d44333cb815a2e", "nodespec": { "satisfied": true, "action": { "type": "view", "path": "status\/syslog" }, "order": 1, "title": "System Log", "readonly": true }, "apply_rollback": 90, "apply_holdoff": 4, "apply_timeout": 5, "apply_display": 1.5, "rollback_token": null });
+</script>
+
+<div id="view"><h2>System Log</h2><div id="content_syslog"><div style="margin-bottom:10px"><label for="invertLogFacilitySearch" style="margin-right:5px">Not</label><input id="invertLogFacilitySearch" type="checkbox" class="cbi-input-checkbox" style=""><label for="logFacilitySelect" style="margin: 0 5px">facility:</label><select id="logFacilitySelect" class="cbi-input-select" style="margin-bottom:10px"><option value="any">Any</option><option value="0">Kernel</option><option value="1">User</option><option value="2">Mail</option><option value="3">Daemon</option><option value="4">Auth</option><option value="5">Syslog</option><option value="6">LPR</option><option value="7">News</option><option value="8">UUCP</option><option value="9">Cron</option><option value="10">Auth Priv</option><option value="11">FTP</option><option value="12">NTP</option><option value="13">Log audit</option><option value="14">Log alert</option><option value="15">Scheduling daemon</option><option value="16">Local 0</option><option value="17">Local 1</option><option value="18">Local 2</option><option value="19">Local 3</option><option value="20">Local 4</option><option value="21">Local 5</option><option value="22">Local 6</option><option value="23">Local 7</option></select><label for="invertLogseveritySearch" style="margin: 0 5px">Not</label><input id="invertLogseveritySearch" type="checkbox" class="cbi-input-checkbox" style=""><label for="logSeveritySelect" style="margin: 0 5px">severity:</label><select id="logSeveritySelect" class="cbi-input-select"><option value="">Any</option><option value="emerg">Emergency</option><option value="alert">Alert</option><option value="crit">Critical</option><option value="err">Error</option><option value="warn">Warning</option><option value="notice">Notice</option><option value="info">Info</option><option value="debug">Debug</option></select></div><div style="margin-bottom:10px"><label for="invertLogTextSearch" style="margin-right:5px">Not</label><input id="invertLogTextSearch" type="checkbox" class="cbi-input-checkbox" style=""><label for="logTextFilter" style="margin: 0 5px">including:</label><input id="logTextFilter" class="cbi-input-text" style=""></div><div style="padding-bottom: 20px"><button id="scrollDownButton" class="cbi-button cbi-button-neutral">Scroll to tail</button></div><textarea id="syslog" style="font-size: 12px;" readonly="readonly" wrap="off" rows="95">Sat Dec  5 01:48:07 2026 user.notice : Added device handler type: vrf
+Sat Dec  5 01:48:07 2026 user.notice : Added device handler type: bonding
+Sat Dec  5 01:48:07 2026 user.notice : Added device handler type: 8021ad
+Sat Dec  5 01:48:07 2026 user.notice : Added device handler type: 8021q
+Sat Dec  5 01:48:07 2026 user.notice : Added device handler type: macvlan
+Sat Dec  5 01:48:07 2026 user.notice : Added device handler type: veth
+Sat Dec  5 01:48:07 2026 user.notice : Added device handler type: bridge
+Sat Dec  5 01:48:07 2026 user.notice : Added device handler type: Network device
+Sat Dec  5 01:48:07 2026 user.notice : Added device handler type: tunnel
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'lan' is enabled
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'lan' is setting up now
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'lan' is now up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: bridge 'br-lan' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'lan' has link connectivity
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'docker' is enabled
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'loopback' is enabled
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'loopback' is setting up now
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'loopback' is now up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'wan' is enabled
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'wan' is setting up now
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'wan' is now up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'wan6' is enabled
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: bridge 'br-lan' link is down
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'lan' has link connectivity loss
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Network device 'lan1' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Network device 'veth0' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: bridge 'br-lan' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'lan' has link connectivity
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Network device 'lan2' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Network device 'veth1' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Network device 'lan3' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Network device 'veth2' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Network device 'eth0' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'docker' has link connectivity
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'docker' is setting up now
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'docker' is now up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Network device 'lo' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'loopback' has link connectivity
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Network device 'wan' link is up
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'wan' has link connectivity
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'wan6' has link connectivity
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Interface 'wan6' is setting up now
+Sat Dec  5 01:48:07 2026 daemon.notice netifd: Network device 'veth3' link is up
+Sat Dec  5 01:48:07 2026 daemon.err odhcp6c[127]: Failed to send RS (Address not available)
+Sat Dec  5 01:48:07 2026 daemon.err odhcp6c[127]: Failed to send SOLICIT message to ff02::1:2 (Address not available)
+Sat Dec  5 01:48:07 2026 user.notice SQM: Starting SQM script: piece_of_cake.qos on wan, in: 300000 Kbps, out: 150000 Kbps
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:07 2026 user.notice ucitrack: Setting up /etc/config/luci-splash reload dependency on /etc/config/firewall
+Sat Dec  5 01:48:07 2026 user.notice ucitrack: Setting up /etc/config/qos reload dependency on /etc/config/firewall
+Sat Dec  5 01:48:07 2026 user.notice ucitrack: Setting up /etc/config/miniupnpd reload dependency on /etc/config/firewall
+Sat Dec  5 01:48:07 2026 user.notice ucitrack: Setting up /etc/config/odhcpd reload dependency on /etc/config/dhcp
+Sat Dec  5 01:48:07 2026 user.notice ucitrack: Setting up /etc/config/dhcp reload dependency on /etc/config/network
+Sat Dec  5 01:48:07 2026 user.notice SQM: piece_of_cake.qos was started on wan successfully
+Sat Dec  5 01:48:07 2026 user.notice ucitrack: Setting up /etc/config/network reload dependency on /etc/config/wireless
+Sat Dec  5 01:48:07 2026 user.notice ucitrack: Setting up non-init /etc/config/fstab reload handler: /sbin/block mount
+Sat Dec  5 01:48:07 2026 user.notice ucitrack: Setting up /etc/config/system reload trigger for non-procd /etc/init.d/led
+Sat Dec  5 01:48:07 2026 user.notice ucitrack: Setting up /etc/config/luci_statistics reload dependency on /etc/config/system
+Sat Dec  5 01:48:07 2026 user.notice ucitrack: Setting up /etc/config/dhcp reload dependency on /etc/config/system
+Sat Dec  5 01:48:08 2026 user.notice ddns-scripts[1018]: cloudflare: PID '1018' started at 2026-12-05 01:48
+Sat Dec  5 01:48:08 2026 user.notice ddns-scripts[1017]: myddns_ipv4: PID '1017' started at 2026-12-05 01:48
+Sat Dec  5 01:48:08 2026 user.warn ddns-scripts[1018]: cloudflare: No update_url found/defined or no update_script found/defined! - TERMINATE
+Sat Dec  5 01:48:08 2026 user.warn ddns-scripts[1017]: myddns_ipv4: Service section disabled! - TERMINATE
+Sat Dec  5 01:48:08 2026 user.warn ddns-scripts[1018]: cloudflare: PID '1018' exit WITH ERROR '1' at 2026-12-05 01:48
+Sat Dec  5 01:48:08 2026 user.warn ddns-scripts[1017]: myddns_ipv4: PID '1017' exit WITH ERROR '1' at 2026-12-05 01:48
+Sat Dec  5 01:48:08 2026 kern.info kernel: br-lan: port 1(lan1) entered forwarding state
+Sat Dec  5 01:48:08 2026 kern.info kernel: br-lan: port 2(lan2) entered forwarding state
+Sat Dec  5 01:48:08 2026 daemon.info netifd: Interface 'lan' is now up
+Sat Dec  5 01:48:08 2026 daemon.notice netifd: Interface 'wan' is now up
+Sat Dec  5 01:48:08 2026 daemon.info dnsmasq-dhcp: DHCPACK(br-lan) 192.168.1.101 aa:bb:cc:11:22:01 Galaxy-S24-Plus
+Sat Dec  5 01:48:08 2026 daemon.info dnsmasq-dhcp: DHCPACK(br-lan) 192.168.1.103 aa:bb:cc:11:22:03 Archcraft-Laptop
+Sat Dec  5 01:48:08 2026 daemon.info hostapd: phy1-ap0: STA aa:bb:cc:11:22:01 IEEE 802.11: associated (HE80)
+Sat Dec  5 01:48:08 2026 authpriv.notice dropbear: Password auth succeeded for root from 192.168.1.103:54120
+Sat Dec  5 01:48:08 2026 user.notice firewall: Reloading firewall ruleset (fw4)
+Sat Dec  5 01:48:08 2026 daemon.info sqm: piece_of_cake.qos was started on wan (300000/150000 Kbps)
+Sat Dec  5 01:48:08 2026 user.notice SQM: Stopping SQM on wan
+Sat Dec  5 01:48:08 2026 user.notice SQM: Starting SQM script: piece_of_cake.qos on wan, in: 300000 Kbps, out: 150000 Kbps
+Sat Dec  5 01:48:08 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:08 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:08 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:08 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:08 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:08 2026 daemon.err modprobe: no module folders for kernel version 7.0.0-1020-azure found
+Sat Dec  5 01:48:08 2026 user.notice SQM: piece_of_cake.qos was started on wan successfully
+Sat Dec  5 01:48:08 2026 daemon.err odhcp6c[127]: Failed to send SOLICIT message to ff02::1:2 (Address not available)</textarea><div style="padding-bottom: 20px"><button id="scrollUpButton" class="cbi-button cbi-button-neutral">Scroll to head</button></div></div></div>
+
+
+	<script>
+		L.require('ui').then(function(ui) {
+			ui.showIndicator('media_error', _('Theme fallback'), function(ev) {
+				ui.showModal(_('Error loading theme'), [
+					E('p', [
+						_('A fallback is used since the configured theme failed to load with the error below.')
+					]),
+					E('hr'),
+					E('div', { 'style': 'white-space:pre-line' }, "Unable to compile 'themes/7dollar/header' as ucode template: \n\t\t<div class=\"exception\">\n\t\t\t<div class=\"message\">Unable to compile source file '/usr/share/ucode/luci/template/themes/7dollar/header.ut':\n\t\t\t<div class=\"exception\">\n\t\t\t\t<div class=\"message\">Syntax error: Unable to resolve path for module 'luci.7dollar'</div>\n\t\t\t\t<pre class=\"context\">In line 8, byte 52:\n\n `    import { model as boardModel } from 'luci.7dollar';`\n  Near here --------------------------------------------^</pre>\n\t\t\t</div></div>\n\t\t\t<pre class=\"context\">In [anonymous function](), file /usr/share/ucode/luci/runtime.uc, line 95, byte 45:\n  called from function [anonymous function] (/usr/share/ucode/luci/runtime.uc:158:65)\n  called from function [anonymous function] (/usr/share/ucode/luci/dispatcher.uc:895:3)\n  called from anonymous function (/www/cgi-bin/luci:39:13)\n\n `                loadfile(ucode_path, { raw_mode: false });`\n  Near here ----------------------------------------------^</pre>\n\t\t</div>"),
+					E('div', { 'class': 'right' }, [
+						E('button', { 'class': 'btn cbi-button', 'click': ui.hideModal }, _('Dismiss'))
+					])
+				]);
+			});
+		});
+	</script>
+
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">
+					LuCI openwrt-24.10 branch (26.301.70438~aa4865e)</a>
+				/
+				<a href="https://openwrt.org/" target="_blank" rel="noreferrer">
+					OpenWrt 24.10-SNAPSHOT (r29306-34fa4b1af5)</a>
+			</span>
+			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"><li class="active"><a href="#" data-orig-href="/cgi-bin/luci/admin">Administration</a></li></ul>
+		</footer>
+		<script>L.require('menu-bootstrap')</script>
+	
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div><script>
+try { history.pushState = () => {}; history.replaceState = () => {}; } catch {}
+window.fetch = async () => new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
+window.L = window.L || {
+  env: { requestpath: [], mediaurlbase: "assets/luci-static" },
+  uci: { get: () => null, sections: () => [], load: async () => ({}) },
+  rpc: { declare: () => async () => ({}) },
+  ui: { addNotification: (t, m) => console.log(t, m) }
+};
+const ROUTES = {"/admin/status/overview":"mobile-menu","/admin/status/routes":"routes","/admin/status/logs":"syslog","/admin/status/processes":"processes","/admin/status/realtime":"realtime","/admin/network/network":"iface-modal","/admin/network/wireless":"wireless","/admin/network/dhcp":"dhcp","/admin/network/hosts":"hosts","/admin/network/routes":"static-routes","/admin/network/firewall":"firewall","/admin/network/firewall/forwards":"fw-forwards","/admin/network/firewall/rules":"fw-rules","/admin/network/sqm":"sqm","/admin/network/diagnostics":"diagnostics","/admin/system/system":"dropdown","/admin/system/admin":"admin","/admin/system/package-manager":"packages","/admin/system/startup":"startup","/admin/system/crontab":"crontab","/admin/system/flash":"flash","/admin/services/upnp":"upnp","/admin/services/ddns":"ddns","/admin/services/wol":"wol"};
+function resolvePage(href) {
+  if (!href) return null;
+  for (const [r, targetId] of Object.entries(ROUTES)) {
+    if (href.endsWith(r)) return targetId;
+  }
+  if (href.endsWith("/logout")) return "login";
+  return null;
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[href], [data-orig-href]");
+  if (link) {
+    const orig = link.getAttribute("data-orig-href") || link.getAttribute("href") || "";
+    const targetId = resolvePage(orig);
+    e.preventDefault();
+    e.stopPropagation();
+    if (targetId) {
+      window.parent.postMessage({ type: "nav-page", id: targetId }, "*");
+      location.href = targetId + ".html";
+    } else {
+      // Mở menu con nếu click vào mục cha trên thanh điều hướng
+      const parentLi = link.closest("li");
+      if (parentLi) parentLi.classList.toggle("active");
+    }
+    return;
+  }
+  const tab = e.target.closest(".tabs > li, .cbi-tabmenu > li");
+  if (tab && tab.parentElement) {
+    e.preventDefault();
+    [...tab.parentElement.children].forEach(li => li.classList.remove("active", "cbi-tab"));
+    tab.classList.add("active", "cbi-tab");
+    const idx = [...tab.parentElement.children].indexOf(tab);
+    const box = tab.closest(".cbi-map, .cbi-section, #maincontent");
+    const panes = box ? box.querySelectorAll("[data-tab]") : [];
+    panes.forEach((p, i) => p.style.display = i === idx ? "block" : "none");
+  }
+  const toggle = e.target.closest(".menu-toggle, .showSide, #menu-toggle, [aria-label*=\"menu\" i]");
+  if (toggle) {
+    e.preventDefault();
+    document.body.classList.toggle("menu-open");
+    const nav = document.querySelector(".main-left, nav, aside, .nav");
+    if (nav) nav.classList.toggle("active");
+  }
+}, true);
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "set-scheme") {
+    document.documentElement.setAttribute("data-theme", e.data.scheme);
+    document.documentElement.style.colorScheme = e.data.scheme;
+  }
+});
+</script></body></html>

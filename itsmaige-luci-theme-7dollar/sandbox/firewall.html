@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-darkmode="false"><head>
+		<meta charset="utf-8">
+		<title>CR6608 - LuCI</title>
+			<script>
+				var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)'),
+				    rootElement = document.querySelector(':root'),
+				    setDarkMode = function(match) { rootElement.setAttribute('data-darkmode', match.matches) };
+
+				mediaQuery.addEventListener('change', setDarkMode);
+				setDarkMode(mediaQuery);
+			</script>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="assets/luci-static/bootstrap/cascade.css?v=26.301.70438~aa4865e">
+		<link rel="stylesheet" media="only screen and (max-device-width: 854px)" href="assets/luci-static/bootstrap/mobile.css?v=26.301.70438~aa4865e">
+		<link rel="icon" href="assets/luci-static/bootstrap/logo_48.png" sizes="48x48">
+		<link rel="icon" href="assets/luci-static/bootstrap/logo.svg" sizes="any">
+		<script src="/cgi-bin/luci/admin/translations/en"></script>
+		
+	</head>
+
+	<body class="lang_en " data-page="admin-network-firewall-zones">
+		<header>
+			<a class="brand" href="/">CR6608</a>
+			<ul class="nav" id="topmenu" style=""><li class="dropdown"><a class="menu" href="#">Status</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/overview">Overview</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/routes">Routing</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/nftables">Firewall</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/logs">System Log</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/processes">Processes</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/channel_analysis">Channel Analysis</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/realtime">Realtime Graphs</a></li></ul></li><li class="dropdown"><a class="menu" href="#">System</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/system">System</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/admin">Administration</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/package-manager">Software</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/startup">Startup</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/crontab">Scheduled Tasks</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/flash">Backup / Flash Firmware</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/reboot">Reboot</a></li></ul></li><li class="dropdown"><a class="menu" href="#">Services</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/ddns">Dynamic DNS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/wol">Wake on LAN</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/upnp">UPnP IGD &amp; PCP</a></li></ul></li><li class="dropdown"><a class="menu" href="#">Network</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/network">Interfaces</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/wireless">Wireless</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/routes">Routing</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/dhcp">DHCP and DNS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/diagnostics">Diagnostics</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/sqm">SQM QoS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/firewall">Firewall</a></li></ul></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/logout">Log out</a></li></ul>
+			<div id="indicators" class="pull-right"><span data-indicator="media_error" data-clickable="true" data-style="active">Theme fallback</span></div>
+		</header>
+
+		<div id="maincontent" class="container">
+
+
+			<noscript>
+				<div class="alert-message warning">
+					<h4>JavaScript required!</h4>
+					<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+				</div>
+			</noscript>
+
+			<div id="tabmenu" style=""><ul class="tabs"><li class="tabmenu-item-zones  active"><a href="#" data-orig-href="/cgi-bin/luci/admin/network/firewall/zones">General Settings</a></li><li class="tabmenu-item-forwards "><a href="#" data-orig-href="/cgi-bin/luci/admin/network/firewall/forwards">Port Forwards</a></li><li class="tabmenu-item-rules "><a href="#" data-orig-href="/cgi-bin/luci/admin/network/firewall/rules">Traffic Rules</a></li><li class="tabmenu-item-snats "><a href="#" data-orig-href="/cgi-bin/luci/admin/network/firewall/snats">NAT Rules</a></li><li class="tabmenu-item-ipsets "><a href="#" data-orig-href="/cgi-bin/luci/admin/network/firewall/ipsets">IP Sets</a></li></ul></div>
+
+<script>
+	L = new LuCI({ "media": "\/luci-static\/bootstrap", "resource": "\/luci-static\/resources", "scriptname": "\/cgi-bin\/luci", "pathinfo": "\/admin\/network\/firewall", "documentroot": "\/www", "requestpath": [ "admin", "network", "firewall", "zones" ], "dispatchpath": [ "admin", "network", "firewall", "zones" ], "pollinterval": 5, "ubuspath": "\/ubus\/", "sessionid": "bff9f66f3b0778da20c58e8832ece904", "token": "39057be803f34ffa25d44333cb815a2e", "nodespec": { "satisfied": true, "action": { "type": "view", "path": "firewall\/zones" }, "order": 10, "title": "General Settings", "readonly": false }, "apply_rollback": 90, "apply_holdoff": 4, "apply_timeout": 5, "apply_display": 1.5, "rollback_token": null });
+</script>
+
+<div id="view"><div id="cbi-firewall" class="cbi-map" data-idref="46002361"><h2 name="content">Firewall - Zone Settings</h2><div class="cbi-map-descr">The firewall creates zones over your network interfaces to control network traffic flow.</div><div id="cbi-firewall-defaults" class="cbi-section" data-idref="a3bbe3b6"><h3>General Settings</h3><div id="cbi-firewall-cfg01e63d" class="cbi-section-node" data-section-id="cfg01e63d"><div class="cbi-value" id="cbi-firewall-cfg01e63d-synflood_protect" data-index="0" data-depends="[]" data-field="cbid.firewall.cfg01e63d.synflood_protect" data-name="synflood_protect" data-widget="CBI.FlagValue" data-idref="6f48022"><label class="cbi-value-title" for="widget.cbid.firewall.cfg01e63d.synflood_protect">Enable SYN-flood protection</label><div class="cbi-value-field"><div id="cbid.firewall.cfg01e63d.synflood_protect" class="cbi-checkbox" data-idref="24cb47b7"><input id="cbdbf1dc39" type="checkbox" value="1" checked="" data-widget-id="widget.cbid.firewall.cfg01e63d.synflood_protect" style=""><label for="cbdbf1dc39"></label></div></div></div><div class="cbi-value" id="cbi-firewall-cfg01e63d-drop_invalid" data-index="1" data-depends="[]" data-field="cbid.firewall.cfg01e63d.drop_invalid" data-name="drop_invalid" data-widget="CBI.FlagValue" data-idref="9a856eb5"><label class="cbi-value-title" for="widget.cbid.firewall.cfg01e63d.drop_invalid">Drop invalid packets</label><div class="cbi-value-field"><div id="cbid.firewall.cfg01e63d.drop_invalid" class="cbi-checkbox" data-idref="998a2b58"><input id="cba5e85e26" type="checkbox" value="1" data-widget-id="widget.cbid.firewall.cfg01e63d.drop_invalid" style=""><label for="cba5e85e26"></label></div></div></div><div class="cbi-value" id="cbi-firewall-cfg01e63d-input" data-index="2" data-depends="[]" data-field="cbid.firewall.cfg01e63d.input" data-name="input" data-widget="CBI.ListValue" data-idref="62bf7b79"><label class="cbi-value-title" for="widget.cbid.firewall.cfg01e63d.input">Input</label><div class="cbi-value-field"><div id="cbid.firewall.cfg01e63d.input" data-idref="e438ea72"><select id="widget.cbid.firewall.cfg01e63d.input" class="cbi-input-select"><option value="REJECT">reject</option><option value="DROP">drop</option><option value="ACCEPT" selected="">accept</option></select></div></div></div><div class="cbi-value" id="cbi-firewall-cfg01e63d-output" data-index="3" data-depends="[]" data-field="cbid.firewall.cfg01e63d.output" data-name="output" data-widget="CBI.ListValue" data-idref="316b60ca"><label class="cbi-value-title" for="widget.cbid.firewall.cfg01e63d.output">Output</label><div class="cbi-value-field"><div id="cbid.firewall.cfg01e63d.output" data-idref="d776448d"><select id="widget.cbid.firewall.cfg01e63d.output" class="cbi-input-select"><option value="REJECT">reject</option><option value="DROP">drop</option><option value="ACCEPT" selected="">accept</option></select></div></div></div><div class="cbi-value" id="cbi-firewall-cfg01e63d-forward" data-index="4" data-depends="[]" data-field="cbid.firewall.cfg01e63d.forward" data-name="forward" data-widget="CBI.ListValue" data-idref="9bc953d9"><label class="cbi-value-title" for="widget.cbid.firewall.cfg01e63d.forward">Forward</label><div class="cbi-value-field"><div id="cbid.firewall.cfg01e63d.forward" data-idref="39508090"><select id="widget.cbid.firewall.cfg01e63d.forward" class="cbi-input-select"><option value="REJECT" selected="">reject</option><option value="DROP">drop</option><option value="ACCEPT">accept</option></select></div></div></div></div></div><div id="cbi-firewall-zone" class="cbi-section cbi-tblsection" data-idref="1b7556eb"><h3>Zones</h3><table class="table cbi-section-table" data-action-col-width="168"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell" data-widget="CBI.ZoneForwards" data-sortable-row="">Zone ⇒ Forwards</th><th class="th cbi-section-table-cell" data-widget="CBI.ListValue" data-sortable-row="">Input</th><th class="th cbi-section-table-cell" data-widget="CBI.ListValue" data-sortable-row="">Output</th><th class="th cbi-section-table-cell" data-widget="CBI.ListValue" data-sortable-row="">Intra zone forward</th><th class="th cbi-section-table-cell" data-widget="CBI.FlagValue" data-sortable-row="">Masquerading</th><th class="th cbi-section-table-cell cbi-section-actions" style="min-width: 168px; width: 168px;"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr id="cbi-firewall-cfg02dc81" class="tr cbi-section-table-row" data-sid="cfg02dc81" data-section-id="cfg02dc81"><td class="td cbi-value-field" data-title="Zone ⇒ Forwards" data-description="" data-name="_info" data-widget="CBI.ZoneForwards" data-idref="cde8d935"><div id="cbi-firewall-cfg02dc81-_info" data-index="0" data-depends="[]" data-field="cbid.firewall.cfg02dc81._info"><div class="zone-forwards"><div class="zone-src"><label class="zonebadge cbi-tooltip-container" style="--zone-color-rgb:144, 240, 144; background-color:rgb(var(--zone-color-rgb))"><strong>lan</strong><div class="cbi-tooltip"><span class="ifacebadge ifacebadge-active">lan: <img title="Bridge: &quot;br-lan&quot;" src="assets/luci-static/resources/icons/bridge.svg"></span></div></label></div><span>⇒</span><div class="zone-dest"><label class="zonebadge cbi-tooltip-container" style="--zone-color-rgb:240, 144, 144; background-color:rgb(var(--zone-color-rgb))"><strong>wan</strong><div class="cbi-tooltip"><span class="ifacebadge ifacebadge-active">wan: <img title="Ethernet Adapter: &quot;wan&quot;" src="assets/luci-static/resources/icons/ethernet.svg"></span></div></label><label class="zonebadge zonebadge-empty"><strong>REJECT all others</strong></label></div></div></div></td><td class="td cbi-value-field" data-title="Input" data-description="" data-name="input" data-widget="CBI.ListValue" data-idref="dd3a0fed"><div id="cbi-firewall-cfg02dc81-input" data-index="1" data-depends="[]" data-field="cbid.firewall.cfg02dc81.input"><div id="cbid.firewall.cfg02dc81.input" data-idref="a8c52d95"><select id="widget.cbid.firewall.cfg02dc81.input" class="cbi-input-select"><option value="REJECT">reject</option><option value="DROP">drop</option><option value="ACCEPT" selected="">accept</option></select></div></div></td><td class="td cbi-value-field" data-title="Output" data-description="" data-name="output" data-widget="CBI.ListValue" data-idref="6a37c4e1"><div id="cbi-firewall-cfg02dc81-output" data-index="2" data-depends="[]" data-field="cbid.firewall.cfg02dc81.output"><div id="cbid.firewall.cfg02dc81.output" data-idref="b5eb089f"><select id="widget.cbid.firewall.cfg02dc81.output" class="cbi-input-select"><option value="REJECT">reject</option><option value="DROP">drop</option><option value="ACCEPT" selected="">accept</option></select></div></div></td><td class="td cbi-value-field" data-title="Intra zone forward" data-description="" data-name="forward" data-widget="CBI.ListValue" data-idref="a9e3eae4"><div id="cbi-firewall-cfg02dc81-forward" data-index="3" data-depends="[]" data-field="cbid.firewall.cfg02dc81.forward"><div id="cbid.firewall.cfg02dc81.forward" data-idref="e1cf0d89"><select id="widget.cbid.firewall.cfg02dc81.forward" class="cbi-input-select"><option value="REJECT">reject</option><option value="DROP">drop</option><option value="ACCEPT" selected="">accept</option></select></div></div></td><td class="td cbi-value-field" data-title="Masquerading" data-description="Enable network address and port translation IPv4 (NAT4 or NAPT4) for outbound traffic on this zone. This is typically enabled on the wan zone." data-name="masq" data-widget="CBI.FlagValue" data-idref="ceebda4c"><div id="cbi-firewall-cfg02dc81-masq" data-index="4" data-depends="[]" data-field="cbid.firewall.cfg02dc81.masq"><div id="cbid.firewall.cfg02dc81.masq" class="cbi-checkbox" data-idref="7ec67000"><input id="cb9b92fd7e" type="checkbox" value="1" data-widget-id="widget.cbid.firewall.cfg02dc81.masq" style=""><label for="cb9b92fd7e"></label></div></div></td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 168px; width: 168px;"><div><button title="Drag to reorder" class="cbi-button drag-handle center" style="cursor:move; user-select:none; -webkit-user-select:none; display:inline-block;" draggable="true">☰</button><button title="Edit" class="btn cbi-button cbi-button-edit">Edit</button><button title="Delete" class="btn cbi-button cbi-button-remove">Delete</button></div></td></tr><tr id="cbi-firewall-cfg03dc81" class="tr cbi-section-table-row" data-sid="cfg03dc81" data-section-id="cfg03dc81"><td class="td cbi-value-field" data-title="Zone ⇒ Forwards" data-description="" data-name="_info" data-widget="CBI.ZoneForwards" data-idref="93d93d73"><div id="cbi-firewall-cfg03dc81-_info" data-index="0" data-depends="[]" data-field="cbid.firewall.cfg03dc81._info"><div class="zone-forwards"><div class="zone-src"><label class="zonebadge cbi-tooltip-container" style="--zone-color-rgb:240, 144, 144; background-color:rgb(var(--zone-color-rgb))"><strong>wan</strong><div class="cbi-tooltip"><span class="ifacebadge ifacebadge-active">wan: <img title="Ethernet Adapter: &quot;wan&quot;" src="assets/luci-static/resources/icons/ethernet.svg"></span></div></label></div><span>⇒</span><div class="zone-dest"><label class="zonebadge zonebadge-empty"><strong>REJECT</strong></label></div></div></div></td><td class="td cbi-value-field" data-title="Input" data-description="" data-name="input" data-widget="CBI.ListValue" data-idref="6e2e4d2d"><div id="cbi-firewall-cfg03dc81-input" data-index="1" data-depends="[]" data-field="cbid.firewall.cfg03dc81.input"><div id="cbid.firewall.cfg03dc81.input" data-idref="203c078c"><select id="widget.cbid.firewall.cfg03dc81.input" class="cbi-input-select"><option value="REJECT" selected="">reject</option><option value="DROP">drop</option><option value="ACCEPT">accept</option></select></div></div></td><td class="td cbi-value-field" data-title="Output" data-description="" data-name="output" data-widget="CBI.ListValue" data-idref="141e46ee"><div id="cbi-firewall-cfg03dc81-output" data-index="2" data-depends="[]" data-field="cbid.firewall.cfg03dc81.output"><div id="cbid.firewall.cfg03dc81.output" data-idref="a19f7b62"><select id="widget.cbid.firewall.cfg03dc81.output" class="cbi-input-select"><option value="REJECT">reject</option><option value="DROP">drop</option><option value="ACCEPT" selected="">accept</option></select></div></div></td><td class="td cbi-value-field" data-title="Intra zone forward" data-description="" data-name="forward" data-widget="CBI.ListValue" data-idref="3ec6155f"><div id="cbi-firewall-cfg03dc81-forward" data-index="3" data-depends="[]" data-field="cbid.firewall.cfg03dc81.forward"><div id="cbid.firewall.cfg03dc81.forward" data-idref="c7ceb906"><select id="widget.cbid.firewall.cfg03dc81.forward" class="cbi-input-select"><option value="REJECT" selected="">reject</option><option value="DROP">drop</option><option value="ACCEPT">accept</option></select></div></div></td><td class="td cbi-value-field" data-title="Masquerading" data-description="Enable network address and port translation IPv4 (NAT4 or NAPT4) for outbound traffic on this zone. This is typically enabled on the wan zone." data-name="masq" data-widget="CBI.FlagValue" data-idref="b20edc3b"><div id="cbi-firewall-cfg03dc81-masq" data-index="4" data-depends="[]" data-field="cbid.firewall.cfg03dc81.masq"><div id="cbid.firewall.cfg03dc81.masq" class="cbi-checkbox" data-idref="bf34915d"><input id="cbf3726c89" type="checkbox" value="1" checked="" data-widget-id="widget.cbid.firewall.cfg03dc81.masq" style=""><label for="cbf3726c89"></label></div></div></td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 168px; width: 168px;"><div><button title="Drag to reorder" class="cbi-button drag-handle center" style="cursor:move; user-select:none; -webkit-user-select:none; display:inline-block;" draggable="true">☰</button><button title="Edit" class="btn cbi-button cbi-button-edit">Edit</button><button title="Delete" class="btn cbi-button cbi-button-remove">Delete</button></div></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add" title="Add">Add</button></div></div></div><div class="cbi-page-actions"><div class="cbi-dropdown btn cbi-button cbi-button-apply important" tabindex="0" data-idref="f3901345"><ul tabindex="-1"><li data-value="0" selected="" display="0">Save &amp; Apply</li><li data-value="1">Apply unchecked</li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" value="0" style=""></div></div> <button class="cbi-button cbi-button-save">Save</button> <button class="cbi-button cbi-button-reset">Reset</button></div></div>
+
+
+	<script>
+		L.require('ui').then(function(ui) {
+			ui.showIndicator('media_error', _('Theme fallback'), function(ev) {
+				ui.showModal(_('Error loading theme'), [
+					E('p', [
+						_('A fallback is used since the configured theme failed to load with the error below.')
+					]),
+					E('hr'),
+					E('div', { 'style': 'white-space:pre-line' }, "Unable to compile 'themes/7dollar/header' as ucode template: \n\t\t<div class=\"exception\">\n\t\t\t<div class=\"message\">Unable to compile source file '/usr/share/ucode/luci/template/themes/7dollar/header.ut':\n\t\t\t<div class=\"exception\">\n\t\t\t\t<div class=\"message\">Syntax error: Unable to resolve path for module 'luci.7dollar'</div>\n\t\t\t\t<pre class=\"context\">In line 8, byte 52:\n\n `    import { model as boardModel } from 'luci.7dollar';`\n  Near here --------------------------------------------^</pre>\n\t\t\t</div></div>\n\t\t\t<pre class=\"context\">In [anonymous function](), file /usr/share/ucode/luci/runtime.uc, line 95, byte 45:\n  called from function [anonymous function] (/usr/share/ucode/luci/runtime.uc:158:65)\n  called from function [anonymous function] (/usr/share/ucode/luci/dispatcher.uc:895:3)\n  called from anonymous function (/www/cgi-bin/luci:39:13)\n\n `                loadfile(ucode_path, { raw_mode: false });`\n  Near here ----------------------------------------------^</pre>\n\t\t</div>"),
+					E('div', { 'class': 'right' }, [
+						E('button', { 'class': 'btn cbi-button', 'click': ui.hideModal }, _('Dismiss'))
+					])
+				]);
+			});
+		});
+	</script>
+
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">
+					LuCI openwrt-24.10 branch (26.301.70438~aa4865e)</a>
+				/
+				<a href="https://openwrt.org/" target="_blank" rel="noreferrer">
+					OpenWrt 24.10-SNAPSHOT (r29306-34fa4b1af5)</a>
+			</span>
+			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"><li class="active"><a href="#" data-orig-href="/cgi-bin/luci/admin">Administration</a></li></ul>
+		</footer>
+		<script>L.require('menu-bootstrap')</script>
+	
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div><script>
+try { history.pushState = () => {}; history.replaceState = () => {}; } catch {}
+window.fetch = async () => new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
+window.L = window.L || {
+  env: { requestpath: [], mediaurlbase: "assets/luci-static" },
+  uci: { get: () => null, sections: () => [], load: async () => ({}) },
+  rpc: { declare: () => async () => ({}) },
+  ui: { addNotification: (t, m) => console.log(t, m) }
+};
+const ROUTES = {"/admin/status/overview":"mobile-menu","/admin/status/routes":"routes","/admin/status/logs":"syslog","/admin/status/processes":"processes","/admin/status/realtime":"realtime","/admin/network/network":"iface-modal","/admin/network/wireless":"wireless","/admin/network/dhcp":"dhcp","/admin/network/hosts":"hosts","/admin/network/routes":"static-routes","/admin/network/firewall":"firewall","/admin/network/firewall/forwards":"fw-forwards","/admin/network/firewall/rules":"fw-rules","/admin/network/sqm":"sqm","/admin/network/diagnostics":"diagnostics","/admin/system/system":"dropdown","/admin/system/admin":"admin","/admin/system/package-manager":"packages","/admin/system/startup":"startup","/admin/system/crontab":"crontab","/admin/system/flash":"flash","/admin/services/upnp":"upnp","/admin/services/ddns":"ddns","/admin/services/wol":"wol"};
+function resolvePage(href) {
+  if (!href) return null;
+  for (const [r, targetId] of Object.entries(ROUTES)) {
+    if (href.endsWith(r)) return targetId;
+  }
+  if (href.endsWith("/logout")) return "login";
+  return null;
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[href], [data-orig-href]");
+  if (link) {
+    const orig = link.getAttribute("data-orig-href") || link.getAttribute("href") || "";
+    const targetId = resolvePage(orig);
+    e.preventDefault();
+    e.stopPropagation();
+    if (targetId) {
+      window.parent.postMessage({ type: "nav-page", id: targetId }, "*");
+      location.href = targetId + ".html";
+    } else {
+      // Mở menu con nếu click vào mục cha trên thanh điều hướng
+      const parentLi = link.closest("li");
+      if (parentLi) parentLi.classList.toggle("active");
+    }
+    return;
+  }
+  const tab = e.target.closest(".tabs > li, .cbi-tabmenu > li");
+  if (tab && tab.parentElement) {
+    e.preventDefault();
+    [...tab.parentElement.children].forEach(li => li.classList.remove("active", "cbi-tab"));
+    tab.classList.add("active", "cbi-tab");
+    const idx = [...tab.parentElement.children].indexOf(tab);
+    const box = tab.closest(".cbi-map, .cbi-section, #maincontent");
+    const panes = box ? box.querySelectorAll("[data-tab]") : [];
+    panes.forEach((p, i) => p.style.display = i === idx ? "block" : "none");
+  }
+  const toggle = e.target.closest(".menu-toggle, .showSide, #menu-toggle, [aria-label*=\"menu\" i]");
+  if (toggle) {
+    e.preventDefault();
+    document.body.classList.toggle("menu-open");
+    const nav = document.querySelector(".main-left, nav, aside, .nav");
+    if (nav) nav.classList.toggle("active");
+  }
+}, true);
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "set-scheme") {
+    document.documentElement.setAttribute("data-theme", e.data.scheme);
+    document.documentElement.style.colorScheme = e.data.scheme;
+  }
+});
+</script></body></html>

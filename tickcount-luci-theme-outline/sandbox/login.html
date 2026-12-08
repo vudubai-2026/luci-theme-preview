@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-outline-media="/luci-static/outline" data-default-theme="device" data-nav="navbar" data-nav-style="pills" data-darkmode="false" data-sidebar-collapsed="false" class="auth-js"><head>
+		<meta charset="utf-8">
+		<meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+		<title>CR6608 | Overview</title>
+		<script>
+			(function () {
+				/* One-time carry-over of preferences stored under the theme's
+				   former name (shadcn.*), so the rename keeps them. */
+				try {
+					['theme', 'sidebar', 'palette.recents'].forEach(function (k) {
+						var v = localStorage.getItem('shadcn.' + k);
+						if (v !== null && localStorage.getItem('outline.' + k) === null)
+							localStorage.setItem('outline.' + k, v);
+						localStorage.removeItem('shadcn.' + k);
+					});
+				} catch (e) {}
+				var theme = localStorage.getItem('outline.theme') || document.documentElement.getAttribute('data-default-theme') || 'device';
+				var dark = theme === 'dark' || (theme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+				document.documentElement.setAttribute('data-darkmode', dark ? 'true' : 'false');
+				/* A navbar has no collapsed state (Appearance › Navigation). */
+				var collapsed = localStorage.getItem('outline.sidebar') === 'true' && document.documentElement.getAttribute('data-nav') !== 'navbar';
+				document.documentElement.setAttribute('data-sidebar-collapsed', collapsed ? 'true' : 'false');
+			})();
+		</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="color-scheme" content="light dark">
+		<link rel="stylesheet" href="assets/luci-static/outline/login.css?v=0">
+		<style id="outline-appearance" data-luci-shell="">:root:not([data-darkmode="true"]){--shell:#fdfdfd;--bg:#ffffff;--surface:#ffffff;--elevated:#ffffff;--elevated-secondary:#ffffff;--dialog-bg:#ffffff;--input-bg:#ffffff;--select-bg:#f7f7f7;--callout:#f7f7f7;--text:#171717;--text-tertiary:#989898;--nav-text:#171717d9;--border:#17171718;--hover:#1717170c;--soft:#1717170c;--soft-hover:#17171719;--brand:#171717;--accent:#006aff;--on-accent:#ffffff;--link:#0053c7;--ring:#006aff;--success-surface:#eef9f3;--warning-surface:#fdf5f0;--danger-surface:#fdf0f0;--info-surface:#e6f0ff;--info-surface-fg:#004099;--tooltip-bg:#171717;--tooltip-fg:#ffffff;--scrim:#00000040;--switch-off:#17171719;--primary-foreground:#ffffff;--primary-hover:#393939;--panel-bg:#ffffff;--muted-foreground:#676767;--input:#17171725;--terminal-bg:#fdfdfd;--success:#00a240;--success-solid:#008635;--success-surface-fg:#008635;--warning:#e25507;--warning-surface-fg:#b9480d;--danger-solid:#e02e2a;--danger-soft:#e02e2a1a;--danger-surface-fg:#ba2623;--destructive:#e02e2a;--chart-blue:#006aff;--chart-green:#00a240;--chart-red:#e02e2a;--chart-orange:#e25507;--chart-yellow:#ffc300;--background:#ffffff;--foreground:#171717;--primary:#171717;--panel-border:#17171718;--muted:#1717170c;--info:#0053c7;--sidebar-bg:#fdfdfd;--sidebar-accent:#1717170c;--sidebar-active-bg:#1717170c;--terminal-hover:#1717170c;--accent-a10:#006aff1a;--accent-a30:#006aff4d;--destructive-a15:#e02e2a26;--destructive-a20:#e02e2a33;--foreground-a2:#17171705;--foreground-a3:#17171708;--foreground-a4:#1717170a;--foreground-a5:#1717170d;--foreground-a7:#17171712;--foreground-a8:#17171714;--foreground-a9:#17171717;--foreground-a10:#1717171a;--foreground-a14:#17171724;--foreground-a30:#1717174d;--foreground-a78:#171717c7;--foreground-a95:#171717f2;--info-a15:#0053c726;--info-a40:#0053c766;--elevated-a60:#ffffff99;--elevated-a90:#ffffffe6}
+:root[data-darkmode="true"]{--shell:#000000;--bg:#000000;--surface:#000000;--elevated:#101010;--elevated-secondary:#171717;--dialog-bg:#0e0e0e;--input-bg:#101010f5;--select-bg:#ededed06;--callout:#171717f5;--text:#ededed;--text-tertiary:#ededed71;--nav-text:#edededd9;--border:#ededed11;--hover:#ededed10;--soft:#ededed0c;--soft-hover:#ededed18;--brand:#ededed;--accent:#006efe;--on-accent:#ffffff;--link:#539dfe;--ring:#539dfeb6;--success-surface:#08180e;--warning-surface:#28150b;--danger-surface:#281010;--info-surface:#001c40;--info-surface-fg:#338bfe;--tooltip-bg:#101010;--tooltip-fg:#ededed;--scrim:#00000099;--switch-off:#ededed18;--primary-foreground:#101010;--primary-hover:#dcdcdc;--panel-bg:#080808;--muted-foreground:#edededa0;--input:#ededed21;--terminal-bg:#0b0b0b;--success:#40c977;--success-solid:#008635;--success-surface-fg:#04b84c;--warning:#ff8549;--warning-surface-fg:#ff8549;--danger-solid:#e02e2a;--danger-soft:#ff67641a;--danger-surface-fg:#fa423e;--destructive:#ff6764;--chart-blue:#006efe;--chart-green:#40c977;--chart-red:#ff6764;--chart-orange:#fb6a22;--chart-yellow:#ffd240;--background:#000000;--foreground:#ededed;--primary:#ededed;--panel-border:#ededed11;--muted:#ededed0c;--info:#539dfe;--sidebar-bg:#000000;--sidebar-accent:#ededed10;--sidebar-active-bg:#ededed10;--terminal-hover:#ededed10;--accent-a10:#006efe1a;--accent-a30:#006efe4d;--destructive-a15:#ff676426;--destructive-a20:#ff676433;--foreground-a2:#ededed05;--foreground-a3:#ededed08;--foreground-a4:#ededed0a;--foreground-a5:#ededed0d;--foreground-a7:#ededed12;--foreground-a8:#ededed14;--foreground-a9:#ededed17;--foreground-a10:#ededed1a;--foreground-a14:#ededed24;--foreground-a30:#ededed4d;--foreground-a78:#edededc7;--foreground-a95:#edededf2;--info-a15:#539dfe26;--info-a40:#539dfe66;--elevated-a60:#10101099;--elevated-a90:#101010e6}</style>
+		<link rel="icon" href="assets/luci-static/outline/images/favicon.svg" type="image/svg+xml">
+		<link rel="manifest" href="assets/luci-static/outline/images/site.webmanifest">
+		<script src="/cgi-bin/luci/admin/translations/en"></script>
+		
+	</head>
+
+	<body class="lang_en" data-page="" data-asset-version=""><div id="outline-backdrop" aria-hidden="true" data-fit="fill" style="--backdrop-blur:48px;--backdrop-coat:0.9">
+			<div class="backdrop-image"></div>
+			<div class="backdrop-coat"></div>
+		</div>
+
+<script>
+	L = new LuCI({ "media": "\/luci-static\/outline", "resource": "\/luci-static\/resources", "scriptname": "\/cgi-bin\/luci", "pathinfo": null, "documentroot": "\/www", "requestpath": [ ], "dispatchpath": [ ], "pollinterval": 5, "ubuspath": "\/ubus\/", "sessionid": null, "token": null, "nodespec": { "satisfied": true, "action": { "type": "template", "path": "admin_status\/index" }, "depends": { "acl": [ "luci-mod-status-index" ] }, "order": 1, "title": "Overview" }, "apply_rollback": 90, "apply_holdoff": 4, "apply_timeout": 5, "apply_display": 1.5, "rollback_token": null });
+</script>
+<script>document.documentElement.classList.add('auth-js');</script>
+<main class="auth-page">
+	<div class="auth is-on" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-title" style="--vv-top: 0px; --vv-h: 850px; --w: 1350px; --h: 277px;">
+		<div class="auth-measure" id="auth-measure">
+			<form class="auth-view" id="auth-form" method="post" data-state="form" data-invalid="Invalid username and/or password! Please try again." data-unreachable="Device unreachable!" data-failed="Connection attempt failed"><script>try { if (sessionStorage.getItem('outline.from-root')) document.currentScript.parentNode.setAttribute('data-state', 'redirecting'); } catch (e) {}</script><div class="auth-head"><span class="auth-mark">
+						<img src="assets/luci-static/outline/images/logo.svg" alt="" width="40" height="40">
+						<svg class="auth-badge" data-status="redirecting" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+						<svg class="auth-badge" data-status="connected" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+					</span>
+					<h1 class="auth-title" id="auth-title">Welcome to CR6608</h1><p class="auth-sub" role="status">
+						<span data-status="form">Log in to manage OpenWrt 24.10-SNAPSHOT.</span>
+						<span class="auth-shimmer" data-status="redirecting">Redirecting</span>
+						<span class="auth-shimmer" data-status="connected">Loading view…</span>
+					</p>
+				</div><div class="auth-body"><div class="auth-body-inner">
+					<input class="auth-user" type="text" name="luci_username" value="root" autocomplete="username" tabindex="-1" aria-hidden="true" style="">
+
+					<div class="auth-field">
+						<input class="auth-input" id="luci_password" type="password" name="luci_password" placeholder="Password" autocomplete="current-password" autofocus="" aria-label="Password" aria-describedby="auth-error" style="">
+						<button type="button" class="auth-icon-btn" id="auth-eye" aria-label="Reveal/hide password" aria-pressed="false">
+							<span class="auth-swap">
+								<svg class="is-on" data-icon="eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+								<svg data-icon="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"></path><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"></path><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"></path><path d="m2 2 20 20"></path></svg>
+							</span>
+						</button>
+						<button type="submit" class="auth-submit" id="auth-submit" aria-label="Log in">
+							<span class="auth-swap">
+								<svg class="is-on" data-icon="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+								<svg data-icon="spinner" class="auth-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+							</span>
+						</button>
+					</div><div class="auth-error-wrap">
+						<div><p class="auth-error" id="auth-error" role="alert">Invalid username and/or password! Please try again.</p></div>
+					</div><p class="auth-note">
+						<span class="auth-note-empty">Use the password of the router's root account.</span>
+						<span class="auth-note-value">You'll stay signed in until you log out.</span>
+					</p>
+				</div></div>
+			</form>
+		</div>
+	</div><footer class="login-footer">
+		<ul class="login-footer-links">
+			<li><a href="https://openwrt.org/" target="_blank" rel="noreferrer">OpenWrt</a></li>
+			<li><a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">LuCI</a></li>
+			<li><a href="https://github.com/tickcount/luci-theme-outline" target="_blank" rel="noreferrer">Outline Theme</a></li>
+			<li><a href="https://aemeath.eu/" target="_blank" rel="noreferrer">aemeath.eu</a></li>
+		</ul>
+	</footer>
+</main><div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div>
+
+<script>
+(function () {
+	'use strict';
+
+	/* The shimmer's phase follows the clock, as on the site root, so
+	   "Redirecting" carries on across the page change instead of restarting. */
+	document.querySelectorAll('.auth-shimmer').forEach(function (el) {
+		(el.getAnimations ? el.getAnimations() : []).forEach(function (a) {
+			if (a.animationName === 'auth-shimmer')
+				a.currentTime = (performance.timeOrigin + performance.now()) % 1800;
+		});
+	});
+
+	/* The site root (/www/outline.html) is static: it draws this card from
+	   what the theme's pages leave here (footer.ut does the same). */
+	try {
+		var html = document.documentElement;
+		var css = document.querySelector('link[href*="/login.css"]');
+		var palette = document.getElementById('outline-appearance');
+		localStorage.setItem('outline.bg', getComputedStyle(html).backgroundColor);
+		localStorage.setItem('outline.dark', html.getAttribute('data-darkmode') || 'false');
+		localStorage.setItem('outline.host', "CR6608");
+		localStorage.setItem('outline.logo', "/luci-static/outline/images/logo.svg");
+		if (css) localStorage.setItem('outline.css', css.getAttribute('href'));
+		if (palette) localStorage.setItem('outline.appearance', palette.textContent);
+		/* The column and the footer, so the root draws the very same page. */
+		var q = function (sel) { var e = document.querySelector(sel); return e ? e.textContent.trim() : ''; };
+		localStorage.setItem('outline.auth', JSON.stringify({
+			title: q('#auth-title'),
+			redirecting: q('.auth-sub [data-status="redirecting"]'), links: Array.prototype.map.call(document.querySelectorAll('.login-footer-links a'), function (a) { return [a.textContent, a.getAttribute('href')]; })
+		}));
+		var bd = document.getElementById('outline-backdrop');
+		if (bd && html.hasAttribute('data-backdrop')) localStorage.setItem('outline.backdrop', bd.outerHTML);
+		else localStorage.removeItem('outline.backdrop');
+	} catch (e) {}
+
+	var auth = document.getElementById('auth');
+	var measure = document.getElementById('auth-measure');
+	var form = document.getElementById('auth-form');
+	if (!auth || !form || !window.fetch) {
+		auth && auth.classList.add('is-on');
+		return;
+	}
+
+	var field = form.querySelector('.auth-field');
+	var pw = document.getElementById('luci_password');
+	var eye = document.getElementById('auth-eye');
+	var submit = document.getElementById('auth-submit');
+	var errorEl = document.getElementById('auth-error');
+	var errorWrap = errorEl.closest('.auth-error-wrap');
+
+	/* The page's states (form[data-state]): form, redirecting, connected.
+	   Outside the form the body is taken out of the flow and fades while
+	   its box closes; back to the form it opens and fades in -- the box's
+	   height on Family's container curve (expo-out, 600 ms), the fades on
+	   their spring (login.css). The column re-centres as it goes. */
+	var body = form.querySelector('.auth-body');
+	function setState(state) {
+		var from = body.getBoundingClientRect().height;
+		form.setAttribute('data-state', state);
+		var to = body.getBoundingClientRect().height;
+		if (from === to || reduced()) return;
+		/* Only the box's height moves (it re-centres the column); what is
+		   in it stands in place and fades, never clipped. */
+		body.animate([{ height: from + 'px' }, { height: to + 'px' }],
+			{ duration: 600, easing: 'cubic-bezier(.19, 1, .22, 1)' });
+	}
+
+	/* Family's error: the wrapper's height eases between 0 and the
+	   message's (expo-out, 400 ms) both ways; the message fades in CSS. */
+	function setError(on) {
+		var from = errorWrap.getBoundingClientRect().height;
+		errorWrap.classList.toggle('is-shown', on);
+		var to = errorWrap.getBoundingClientRect().height;
+		if (from !== to && !reduced())
+			errorWrap.animate([{ height: from + 'px' }, { height: to + 'px' }],
+				{ duration: 400, easing: 'cubic-bezier(.19, 1, .22, 1)' });
+	}
+	/* An empty field is sent too: the dispatcher decides (403 when a password
+	   is set, a session when none is). */
+	var noPassword = form.hasAttribute('data-no-password');
+
+	/* Family's timing: views cross-fade (opacity only) over 500 ms on an
+	   expo-out curve; the column's height follows its content (login.css). */
+	var VIEW = { duration: 500, easing: 'cubic-bezier(.19, 1, .22, 1)' };
+	var reduced = function () {
+		return matchMedia('(prefers-reduced-motion: reduce)').matches;
+	};
+	var dur = function (ms) { return reduced() ? 0 : ms; };
+
+	/* useMeasure: the card's size follows the measured content, the CSS
+	   transition animates every change. */
+	if (window.ResizeObserver) {
+		new ResizeObserver(function () {
+			auth.style.setProperty('--w', Math.ceil(measure.offsetWidth) + 'px');
+			auth.style.setProperty('--h', Math.ceil(measure.offsetHeight) + 'px');
+		}).observe(measure);
+	}
+
+	/* Keep the card centred on what is visible when a keyboard opens (iOS
+	   does not resize the layout viewport). */
+	if (window.visualViewport) {
+		var vv = window.visualViewport;
+		var centre = function () {
+			/* Pinch-zoomed, the visual viewport pans over the page: the card
+			   stays put on the page (centred in the layout viewport) instead
+			   of following the pan and sliding off its side. */
+			var zoomed = vv.scale > 1.01;
+			auth.style.setProperty('--vv-top', (zoomed ? 0 : vv.offsetTop) + 'px');
+			auth.style.setProperty('--vv-h', (zoomed ? window.innerHeight : vv.height) + 'px');
+		};
+		vv.addEventListener('resize', centre);
+		vv.addEventListener('scroll', centre);
+		centre();
+	}
+
+
+	function swapIcon(btn, name) {
+		btn.querySelectorAll('[data-icon]').forEach(function (s) {
+			s.classList.toggle('is-on', s.getAttribute('data-icon') === name);
+		});
+	}
+
+	function reject(message) {
+		field.classList.add('is-invalid');
+		pw.setAttribute('aria-invalid', 'true');
+		pw.readOnly = false;
+		swapIcon(submit, 'arrow');
+		if (message) {
+			errorEl.textContent = message;
+			setError(true);
+		}
+		if (!reduced())
+			/* Family's shake: 4px, -4px, 4px and back, 220 ms linear. */
+			field.animate([
+				{ translate: '0' }, { translate: '4px' }, { translate: '-4px' }, { translate: '4px' }, { translate: '0' }
+			], { duration: 220, easing: 'linear' });
+		/* As Family's: the text stays, the ring and the message say what
+		   is wrong; typing clears them. */
+		pw.focus();
+	}
+
+	pw.addEventListener('input', function () {
+		form.classList.toggle('has-value', noPassword || pw.value.length > 0);
+		if (field.classList.contains('is-invalid')) {
+			field.classList.remove('is-invalid');
+			pw.removeAttribute('aria-invalid');
+			setError(false);
+		}
+	});
+
+	/* The input is one line tall (login.css); the rest of the pill still
+	   puts the caret in it. */
+	field.addEventListener('mousedown', function (ev) {
+		if (ev.target === field) {
+			ev.preventDefault();
+			pw.focus();
+		}
+	});
+
+	eye.addEventListener('click', function () {
+		var reveal = pw.type === 'password';
+		pw.type = reveal ? 'text' : 'password';
+		eye.setAttribute('aria-pressed', String(reveal));
+		swapIcon(eye, reveal ? 'eye-off' : 'eye');
+		pw.focus();
+	});
+
+	/* The dispatcher's own login, by fetch: a 302 (opaque under
+	   redirect: 'manual') sets the session cookie; a wrong password answers
+	   403 + X-LuCI-Login-Required. */
+	form.addEventListener('submit', function (ev) {
+		ev.preventDefault();
+		if (pw.readOnly) return;
+
+		pw.readOnly = true;
+		swapIcon(submit, 'spinner');
+
+		var url = location.href.split('#')[0];
+		fetch(url, {
+			method: 'POST',
+			body: new URLSearchParams(new FormData(form)),
+			redirect: 'manual',
+			credentials: 'same-origin',
+			cache: 'no-store'
+		}).then(function (res) {
+			if (res.type === 'opaqueredirect' || (res.ok && !res.headers.get('X-LuCI-Login-Required')))
+				connected(url);
+			else if (res.status === 403 && res.headers.get('X-LuCI-Login-Required'))
+				reject(form.getAttribute('data-invalid'));
+			else
+				reject(form.getAttribute('data-failed'));
+		}, function () {
+			reject(form.getAttribute('data-unreachable'));
+		});
+	});
+
+	/* Signed in: the card turns to its last state, then a real navigation
+	   loads LuCI on the same URL; the card leaves over it as a view
+	   transition (login.css), a plain load where that is unsupported. */
+	function connected(url) {
+		auth.setAttribute('aria-busy', 'true');
+		pw.blur();
+		if (window.getSelection) getSelection().removeAllRanges();
+		setState('connected');
+		setTimeout(function () { location.replace(url); }, dur(450));
+	}
+
+	/* Boot: the card opens on its loading state and turns into the form once
+	   fonts are in. From the site root, or after a no-JS failed login
+	   (fuser), the form shows at once. */
+	/* The column's own parts fade in (login.css); the card itself does not. */
+	function open() {
+		auth.classList.add('is-on');
+	}
+
+	/* Arriving from the site root (/www/outline.html), whose "Redirecting"
+	   card was the wait: no loading state of our own. */
+	var fromRoot = null;
+	try {
+		fromRoot = sessionStorage.getItem('outline.from-root');
+		sessionStorage.removeItem('outline.from-root');
+	} catch (e) {}
+
+	if (fromRoot) {
+		/* Pick up exactly where the root's page left off -- the same
+		   column saying "Redirecting" -- then the form opens under it. The
+		   root started the entrance (it stored when): carry on from there,
+		   so a slow LuCI never replays it and a fast one never cuts it. */
+		var since = Date.now() - (+fromRoot || 0);
+		if (since >= 0) auth.style.setProperty('--auth-skip', -Math.min(since, 1000) + 'ms');
+		form.setAttribute('data-state', 'redirecting');
+		auth.classList.add('is-on');
+		(document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+			setTimeout(function () {
+				setState('form');
+				pw.focus({ preventScroll: true });
+			}, dur(300));
+		});
+		return;
+	}
+
+	if (field.classList.contains('is-invalid')) {
+		open();
+		pw.focus();
+		return;
+	}
+
+	/* No loading state: the column rises into place (login.css) once the
+	   fonts are in, so it never re-flows under the eye. */
+	(document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+		open();
+		pw.focus({ preventScroll: true });
+	});
+})();
+</script>
+
+
+
+  
+
+
+
+<script>
+try { history.pushState = () => {}; history.replaceState = () => {}; } catch {}
+window.fetch = async () => new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
+window.L = window.L || {
+  env: { requestpath: [], mediaurlbase: "assets/luci-static" },
+  uci: { get: () => null, sections: () => [], load: async () => ({}) },
+  rpc: { declare: () => async () => ({}) },
+  ui: { addNotification: (t, m) => console.log(t, m) }
+};
+const ROUTES = {"/admin/status/overview":"mobile-menu","/admin/status/routes":"routes","/admin/status/logs":"syslog","/admin/status/processes":"processes","/admin/status/realtime":"realtime","/admin/network/network":"iface-modal","/admin/network/wireless":"wireless","/admin/network/dhcp":"dhcp","/admin/network/hosts":"hosts","/admin/network/routes":"static-routes","/admin/network/firewall":"firewall","/admin/network/firewall/forwards":"fw-forwards","/admin/network/firewall/rules":"fw-rules","/admin/network/sqm":"sqm","/admin/network/diagnostics":"diagnostics","/admin/system/system":"dropdown","/admin/system/admin":"admin","/admin/system/package-manager":"packages","/admin/system/startup":"startup","/admin/system/crontab":"crontab","/admin/system/flash":"flash","/admin/services/upnp":"upnp","/admin/services/ddns":"ddns","/admin/services/wol":"wol"};
+function resolvePage(href) {
+  if (!href) return null;
+  for (const [r, targetId] of Object.entries(ROUTES)) {
+    if (href.endsWith(r)) return targetId;
+  }
+  if (href.endsWith("/logout")) return "login";
+  return null;
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[href], [data-orig-href]");
+  if (link) {
+    const orig = link.getAttribute("data-orig-href") || link.getAttribute("href") || "";
+    const targetId = resolvePage(orig);
+    e.preventDefault();
+    e.stopPropagation();
+    if (targetId) {
+      window.parent.postMessage({ type: "nav-page", id: targetId }, "*");
+      location.href = targetId + ".html";
+    } else {
+      // Mở menu con nếu click vào mục cha trên thanh điều hướng
+      const parentLi = link.closest("li");
+      if (parentLi) parentLi.classList.toggle("active");
+    }
+    return;
+  }
+  const tab = e.target.closest(".tabs > li, .cbi-tabmenu > li");
+  if (tab && tab.parentElement) {
+    e.preventDefault();
+    [...tab.parentElement.children].forEach(li => li.classList.remove("active", "cbi-tab"));
+    tab.classList.add("active", "cbi-tab");
+    const idx = [...tab.parentElement.children].indexOf(tab);
+    const box = tab.closest(".cbi-map, .cbi-section, #maincontent");
+    const panes = box ? box.querySelectorAll("[data-tab]") : [];
+    panes.forEach((p, i) => p.style.display = i === idx ? "block" : "none");
+  }
+  const toggle = e.target.closest(".menu-toggle, .showSide, #menu-toggle, [aria-label*=\"menu\" i]");
+  if (toggle) {
+    e.preventDefault();
+    document.body.classList.toggle("menu-open");
+    const nav = document.querySelector(".main-left, nav, aside, .nav");
+    if (nav) nav.classList.toggle("active");
+  }
+}, true);
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "set-scheme") {
+    document.documentElement.setAttribute("data-theme", e.data.scheme);
+    document.documentElement.style.colorScheme = e.data.scheme;
+  }
+});
+</script></body></html>

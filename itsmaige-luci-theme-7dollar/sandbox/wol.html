@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-darkmode="false"><head>
+		<meta charset="utf-8">
+		<title>CR6608 - LuCI</title>
+			<script>
+				var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)'),
+				    rootElement = document.querySelector(':root'),
+				    setDarkMode = function(match) { rootElement.setAttribute('data-darkmode', match.matches) };
+
+				mediaQuery.addEventListener('change', setDarkMode);
+				setDarkMode(mediaQuery);
+			</script>
+		<meta name="viewport" content="initial-scale=1.0">
+		<link rel="stylesheet" href="assets/luci-static/bootstrap/cascade.css?v=26.301.70438~aa4865e">
+		<link rel="stylesheet" media="only screen and (max-device-width: 854px)" href="assets/luci-static/bootstrap/mobile.css?v=26.301.70438~aa4865e">
+		<link rel="icon" href="assets/luci-static/bootstrap/logo_48.png" sizes="48x48">
+		<link rel="icon" href="assets/luci-static/bootstrap/logo.svg" sizes="any">
+		<script src="/cgi-bin/luci/admin/translations/en"></script>
+		
+	</head>
+
+	<body class="lang_en " data-page="admin-services-wol">
+		<header>
+			<a class="brand" href="/">CR6608</a>
+			<ul class="nav" id="topmenu" style=""><li class="dropdown"><a class="menu" href="#">Status</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/overview">Overview</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/routes">Routing</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/nftables">Firewall</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/logs">System Log</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/processes">Processes</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/channel_analysis">Channel Analysis</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/status/realtime">Realtime Graphs</a></li></ul></li><li class="dropdown"><a class="menu" href="#">System</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/system">System</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/admin">Administration</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/package-manager">Software</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/startup">Startup</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/crontab">Scheduled Tasks</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/flash">Backup / Flash Firmware</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/system/reboot">Reboot</a></li></ul></li><li class="dropdown"><a class="menu" href="#">Services</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/ddns">Dynamic DNS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/wol">Wake on LAN</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/services/upnp">UPnP IGD &amp; PCP</a></li></ul></li><li class="dropdown"><a class="menu" href="#">Network</a><ul class="dropdown-menu"><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/network">Interfaces</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/wireless">Wireless</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/routes">Routing</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/dhcp">DHCP and DNS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/diagnostics">Diagnostics</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/sqm">SQM QoS</a></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/network/firewall">Firewall</a></li></ul></li><li class=""><a class="" href="#" data-orig-href="/cgi-bin/luci/admin/logout">Log out</a></li></ul>
+			<div id="indicators" class="pull-right"><span data-indicator="media_error" data-clickable="true" data-style="active">Theme fallback</span></div>
+		</header>
+
+		<div id="maincontent" class="container">
+
+
+			<noscript>
+				<div class="alert-message warning">
+					<h4>JavaScript required!</h4>
+					<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+				</div>
+			</noscript>
+
+			<div id="tabmenu" style="display:none"></div>
+
+<script>
+	L = new LuCI({ "media": "\/luci-static\/bootstrap", "resource": "\/luci-static\/resources", "scriptname": "\/cgi-bin\/luci", "pathinfo": "\/admin\/services\/wol", "documentroot": "\/www", "requestpath": [ "admin", "services", "wol" ], "dispatchpath": [ "admin", "services", "wol" ], "pollinterval": 5, "ubuspath": "\/ubus\/", "sessionid": "bff9f66f3b0778da20c58e8832ece904", "token": "39057be803f34ffa25d44333cb815a2e", "nodespec": { "satisfied": true, "action": { "type": "view", "path": "wol" }, "depends": { "acl": [ "luci-app-wol" ] }, "order": 90, "title": "Wake on LAN", "readonly": false }, "apply_rollback": 90, "apply_holdoff": 4, "apply_timeout": 5, "apply_display": 1.5, "rollback_token": null });
+</script>
+
+<div id="view"><div id="cbi-json" class="cbi-map" data-idref="176aa98f"><h2 name="content">Wake on LAN</h2><div class="cbi-map-descr">Wake on LAN is a mechanism to boot computers remotely in the local network.</div><div class="cbi-section" data-idref="bc4fe86a"><div id="cbi-json-wol" class="cbi-section-node" data-section-id="wol"><div class="cbi-value" id="cbi-json-wol-iface" data-index="0" data-depends="[]" data-field="cbid.json.wol.iface" data-name="iface" data-widget="CBI.DeviceSelect" data-idref="41c3db7"><label class="cbi-value-title" for="widget.cbid.json.wol.iface">Network interface to use</label><div class="cbi-value-field"><div id="cbid.json.wol.iface" class="cbi-dropdown" tabindex="0" data-idref="42a2c6a"><ul tabindex="-1"><li data-value="br-lan" selected="" display="0"><img title="Bridge: &quot;br-lan&quot;" src="assets/luci-static/resources/icons/bridge.svg"><span class="hide-open">br-lan</span><span class="hide-close">Bridge: "br-lan" (lan)</span></li><li data-value="eth0"><img title="Ethernet Adapter: &quot;eth0&quot;" src="assets/luci-static/resources/icons/ethernet.svg"><span class="hide-open">eth0</span><span class="hide-close">Ethernet Adapter: "eth0" (docker)</span></li><li data-value="lan1"><img title="Ethernet Adapter: &quot;lan1&quot;" src="assets/luci-static/resources/icons/ethernet.svg"><span class="hide-open">lan1</span><span class="hide-close">Ethernet Adapter: "lan1"</span></li><li data-value="lan2"><img title="Ethernet Adapter: &quot;lan2&quot;" src="assets/luci-static/resources/icons/ethernet.svg"><span class="hide-open">lan2</span><span class="hide-close">Ethernet Adapter: "lan2"</span></li><li data-value="lan3"><img title="Ethernet Adapter: &quot;lan3&quot;" src="assets/luci-static/resources/icons/ethernet.svg"><span class="hide-open">lan3</span><span class="hide-close">Ethernet Adapter: "lan3"</span></li><li data-value="veth0"><img title="Ethernet Adapter: &quot;veth0&quot;" src="assets/luci-static/resources/icons/ethernet.svg"><span class="hide-open">veth0</span><span class="hide-close">Ethernet Adapter: "veth0"</span></li><li data-value="veth1"><img title="Ethernet Adapter: &quot;veth1&quot;" src="assets/luci-static/resources/icons/ethernet.svg"><span class="hide-open">veth1</span><span class="hide-close">Ethernet Adapter: "veth1"</span></li><li data-value="veth2"><img title="Ethernet Adapter: &quot;veth2&quot;" src="assets/luci-static/resources/icons/ethernet.svg"><span class="hide-open">veth2</span><span class="hide-close">Ethernet Adapter: "veth2"</span></li><li data-value="veth3"><img title="Ethernet Adapter: &quot;veth3&quot;" src="assets/luci-static/resources/icons/ethernet.svg"><span class="hide-open">veth3</span><span class="hide-close">Ethernet Adapter: "veth3"</span></li><li data-value="wan"><img title="Ethernet Adapter: &quot;wan&quot;" src="assets/luci-static/resources/icons/ethernet.svg"><span class="hide-open">wan</span><span class="hide-close">Ethernet Adapter: "wan" (wan, wan6)</span></li><li data-value="-" unselectable=""><input type="text" class="create-item-input" placeholder="-- custom --" inputmode="text" enterkeyhint="done" style=""></li></ul><script type="item-template"><li data-value="{{value}}"><img title="Custom Interface: &quot;{{value}}&quot;" src="assets/luci-static/resources/icons/ethernet_disabled.svg" /><span class="hide-open">{{value}}</span><span class="hide-close">Custom Interface: "{{value}}"</span></li></script><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div><input type="hidden" value="br-lan" style=""></div></div><div class="cbi-value-description">Specifies the interface the WoL packet is sent on</div></div></div><div class="cbi-value" id="cbi-json-wol-mac" data-index="1" data-depends="[]" data-field="cbid.json.wol.mac" data-name="mac" data-widget="CBI.Value" data-idref="34d8de25"><label class="cbi-value-title" for="widget.cbid.json.wol.mac">Host to wake up</label><div class="cbi-value-field"><div id="cbid.json.wol.mac" class="cbi-dropdown" optional="" tabindex="0" data-idref="35306925"><ul tabindex="-1"><li placeholder="" selected="" display="0">-- Please choose --</li><li data-value="2A:9E:76:07:74:B3">2A:9E:76:07:74:B3 (<strong>172.17.0.1</strong>)</li><li data-value="3A:04:3D:DC:11:99">3A:04:3D:DC:11:99 (<strong>fe80::3804:3dff:fedc:1199</strong>)</li><li data-value="6E:58:D1:08:A3:02">6E:58:D1:08:A3:02 (<strong>fe80::6c58:d1ff:fe08:a302</strong>)</li><li data-value="9E:BF:CB:44:2B:3E">9E:BF:CB:44:2B:3E (<strong>192.168.1.1</strong>)</li><li data-value="72:93:33:24:72:80">72:93:33:24:72:80 (<strong>fe80::7093:33ff:fe24:7280</strong>)</li><li data-value="A2:42:D4:6F:D8:F9">A2:42:D4:6F:D8:F9 (<strong>172.17.0.2</strong>)</li><li data-value="AA:BB:CC:11:22:01">AA:BB:CC:11:22:01 (<strong>Galaxy-S24-Plus</strong>)</li><li data-value="AA:BB:CC:11:22:02">AA:BB:CC:11:22:02 (<strong>MacBook-Pro-M3</strong>)</li><li data-value="AA:BB:CC:11:22:03">AA:BB:CC:11:22:03 (<strong>Archcraft-Laptop</strong>)</li><li data-value="AA:BB:CC:11:22:04">AA:BB:CC:11:22:04 (<strong>LG-OLED-TV</strong>)</li><li data-value="AA:BB:CC:11:22:10">AA:BB:CC:11:22:10 (<strong>Synology-NAS</strong>)</li><li data-value="AA:BB:CC:11:22:11">AA:BB:CC:11:22:11 (<strong>Color-LaserJet</strong>)</li><li data-value="AA:BB:CC:11:22:12">AA:BB:CC:11:22:12 (<strong>Home-Assistant</strong>)</li><li data-value="B6:05:9C:A6:56:BC">B6:05:9C:A6:56:BC (<strong>fe80::b405:9cff:fea6:56bc</strong>)</li><li data-value="C2:E1:6A:1A:B4:B7">C2:E1:6A:1A:B4:B7 (<strong>fe80::c0e1:6aff:fe1a:b4b7</strong>)</li><li data-value="EE:37:96:26:68:A0">EE:37:96:26:68:A0 (<strong>fe80::ec37:96ff:fe26:68a0</strong>)</li><li data-value="FA:4B:3A:67:16:85">FA:4B:3A:67:16:85 (<strong>203.0.113.2</strong>)</li><li data-value="FA:C5:AE:79:C5:98">FA:C5:AE:79:C5:98 (<strong>fe80::f8c5:aeff:fe79:c598</strong>)</li><li data-value="-" unselectable=""><input type="text" class="create-item-input" placeholder="-- custom --" inputmode="text" enterkeyhint="done" style=""></li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div></div></div><div class="cbi-value-description">Choose the host to wake up or enter a custom MAC address to use</div></div></div><div class="cbi-value" id="cbi-json-wol-broadcast" data-index="2" data-depends="[]" data-field="cbid.json.wol.broadcast" data-name="broadcast" data-widget="CBI.FlagValue" data-idref="c37ad70"><label class="cbi-value-title" for="widget.cbid.json.wol.broadcast">Send to broadcast address</label><div class="cbi-value-field"><div id="cbid.json.wol.broadcast" class="cbi-checkbox" data-idref="bdbc5623"><input id="cb67ec79ab" type="checkbox" value="1" data-widget-id="widget.cbid.json.wol.broadcast" style=""><label for="cb67ec79ab"></label></div></div></div></div></div></div><div class="cbi-page-actions"><button class="cbi-button cbi-button-save">Wake up host</button></div></div>
+
+
+	<script>
+		L.require('ui').then(function(ui) {
+			ui.showIndicator('media_error', _('Theme fallback'), function(ev) {
+				ui.showModal(_('Error loading theme'), [
+					E('p', [
+						_('A fallback is used since the configured theme failed to load with the error below.')
+					]),
+					E('hr'),
+					E('div', { 'style': 'white-space:pre-line' }, "Unable to compile 'themes/7dollar/header' as ucode template: \n\t\t<div class=\"exception\">\n\t\t\t<div class=\"message\">Unable to compile source file '/usr/share/ucode/luci/template/themes/7dollar/header.ut':\n\t\t\t<div class=\"exception\">\n\t\t\t\t<div class=\"message\">Syntax error: Unable to resolve path for module 'luci.7dollar'</div>\n\t\t\t\t<pre class=\"context\">In line 8, byte 52:\n\n `    import { model as boardModel } from 'luci.7dollar';`\n  Near here --------------------------------------------^</pre>\n\t\t\t</div></div>\n\t\t\t<pre class=\"context\">In [anonymous function](), file /usr/share/ucode/luci/runtime.uc, line 95, byte 45:\n  called from function [anonymous function] (/usr/share/ucode/luci/runtime.uc:158:65)\n  called from function [anonymous function] (/usr/share/ucode/luci/dispatcher.uc:895:3)\n  called from anonymous function (/www/cgi-bin/luci:39:13)\n\n `                loadfile(ucode_path, { raw_mode: false });`\n  Near here ----------------------------------------------^</pre>\n\t\t</div>"),
+					E('div', { 'class': 'right' }, [
+						E('button', { 'class': 'btn cbi-button', 'click': ui.hideModal }, _('Dismiss'))
+					])
+				]);
+			});
+		});
+	</script>
+
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">
+					LuCI openwrt-24.10 branch (26.301.70438~aa4865e)</a>
+				/
+				<a href="https://openwrt.org/" target="_blank" rel="noreferrer">
+					OpenWrt 24.10-SNAPSHOT (r29306-34fa4b1af5)</a>
+			</span>
+			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"><li class="active"><a href="#" data-orig-href="/cgi-bin/luci/admin">Administration</a></li></ul>
+		</footer>
+		<script>L.require('menu-bootstrap')</script>
+	
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div><script>
+try { history.pushState = () => {}; history.replaceState = () => {}; } catch {}
+window.fetch = async () => new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
+window.L = window.L || {
+  env: { requestpath: [], mediaurlbase: "assets/luci-static" },
+  uci: { get: () => null, sections: () => [], load: async () => ({}) },
+  rpc: { declare: () => async () => ({}) },
+  ui: { addNotification: (t, m) => console.log(t, m) }
+};
+const ROUTES = {"/admin/status/overview":"mobile-menu","/admin/status/routes":"routes","/admin/status/logs":"syslog","/admin/status/processes":"processes","/admin/status/realtime":"realtime","/admin/network/network":"iface-modal","/admin/network/wireless":"wireless","/admin/network/dhcp":"dhcp","/admin/network/hosts":"hosts","/admin/network/routes":"static-routes","/admin/network/firewall":"firewall","/admin/network/firewall/forwards":"fw-forwards","/admin/network/firewall/rules":"fw-rules","/admin/network/sqm":"sqm","/admin/network/diagnostics":"diagnostics","/admin/system/system":"dropdown","/admin/system/admin":"admin","/admin/system/package-manager":"packages","/admin/system/startup":"startup","/admin/system/crontab":"crontab","/admin/system/flash":"flash","/admin/services/upnp":"upnp","/admin/services/ddns":"ddns","/admin/services/wol":"wol"};
+function resolvePage(href) {
+  if (!href) return null;
+  for (const [r, targetId] of Object.entries(ROUTES)) {
+    if (href.endsWith(r)) return targetId;
+  }
+  if (href.endsWith("/logout")) return "login";
+  return null;
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[href], [data-orig-href]");
+  if (link) {
+    const orig = link.getAttribute("data-orig-href") || link.getAttribute("href") || "";
+    const targetId = resolvePage(orig);
+    e.preventDefault();
+    e.stopPropagation();
+    if (targetId) {
+      window.parent.postMessage({ type: "nav-page", id: targetId }, "*");
+      location.href = targetId + ".html";
+    } else {
+      // Mở menu con nếu click vào mục cha trên thanh điều hướng
+      const parentLi = link.closest("li");
+      if (parentLi) parentLi.classList.toggle("active");
+    }
+    return;
+  }
+  const tab = e.target.closest(".tabs > li, .cbi-tabmenu > li");
+  if (tab && tab.parentElement) {
+    e.preventDefault();
+    [...tab.parentElement.children].forEach(li => li.classList.remove("active", "cbi-tab"));
+    tab.classList.add("active", "cbi-tab");
+    const idx = [...tab.parentElement.children].indexOf(tab);
+    const box = tab.closest(".cbi-map, .cbi-section, #maincontent");
+    const panes = box ? box.querySelectorAll("[data-tab]") : [];
+    panes.forEach((p, i) => p.style.display = i === idx ? "block" : "none");
+  }
+  const toggle = e.target.closest(".menu-toggle, .showSide, #menu-toggle, [aria-label*=\"menu\" i]");
+  if (toggle) {
+    e.preventDefault();
+    document.body.classList.toggle("menu-open");
+    const nav = document.querySelector(".main-left, nav, aside, .nav");
+    if (nav) nav.classList.toggle("active");
+  }
+}, true);
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "set-scheme") {
+    document.documentElement.setAttribute("data-theme", e.data.scheme);
+    document.documentElement.style.colorScheme = e.data.scheme;
+  }
+});
+</script></body></html>

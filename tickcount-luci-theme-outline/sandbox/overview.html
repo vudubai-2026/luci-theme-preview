@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-outline-media="/luci-static/outline" data-default-theme="device" data-nav="navbar" data-nav-style="pills" data-darkmode="false" data-sidebar-collapsed="false"><head>
+		<meta charset="utf-8">
+		<meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+		<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+		<title>CR6608 | Overview</title>
+		<script>
+			(function () {
+				/* One-time carry-over of preferences stored under the theme's
+				   former name (shadcn.*), so the rename keeps them. */
+				try {
+					['theme', 'sidebar', 'palette.recents'].forEach(function (k) {
+						var v = localStorage.getItem('shadcn.' + k);
+						if (v !== null && localStorage.getItem('outline.' + k) === null)
+							localStorage.setItem('outline.' + k, v);
+						localStorage.removeItem('shadcn.' + k);
+					});
+				} catch (e) {}
+				var theme = localStorage.getItem('outline.theme') || document.documentElement.getAttribute('data-default-theme') || 'device';
+				var dark = theme === 'dark' || (theme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+				document.documentElement.setAttribute('data-darkmode', dark ? 'true' : 'false');
+				/* A navbar has no collapsed state (Appearance › Navigation). */
+				var collapsed = localStorage.getItem('outline.sidebar') === 'true' && document.documentElement.getAttribute('data-nav') !== 'navbar';
+				document.documentElement.setAttribute('data-sidebar-collapsed', collapsed ? 'true' : 'false');
+			})();
+		</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta name="color-scheme" content="light dark">
+		<link rel="stylesheet" href="assets/luci-static/outline/main.css?v=0" data-luci-shell="">
+		<style id="outline-appearance" data-luci-shell="">:root:not([data-darkmode="true"]){--shell:#fdfdfd;--bg:#ffffff;--surface:#ffffff;--elevated:#ffffff;--elevated-secondary:#ffffff;--dialog-bg:#ffffff;--input-bg:#ffffff;--select-bg:#f7f7f7;--callout:#f7f7f7;--text:#171717;--text-tertiary:#989898;--nav-text:#171717d9;--border:#17171718;--hover:#1717170c;--soft:#1717170c;--soft-hover:#17171719;--brand:#171717;--accent:#006aff;--on-accent:#ffffff;--link:#0053c7;--ring:#006aff;--success-surface:#eef9f3;--warning-surface:#fdf5f0;--danger-surface:#fdf0f0;--info-surface:#e6f0ff;--info-surface-fg:#004099;--tooltip-bg:#171717;--tooltip-fg:#ffffff;--scrim:#00000040;--switch-off:#17171719;--primary-foreground:#ffffff;--primary-hover:#393939;--panel-bg:#ffffff;--muted-foreground:#676767;--input:#17171725;--terminal-bg:#fdfdfd;--success:#00a240;--success-solid:#008635;--success-surface-fg:#008635;--warning:#e25507;--warning-surface-fg:#b9480d;--danger-solid:#e02e2a;--danger-soft:#e02e2a1a;--danger-surface-fg:#ba2623;--destructive:#e02e2a;--chart-blue:#006aff;--chart-green:#00a240;--chart-red:#e02e2a;--chart-orange:#e25507;--chart-yellow:#ffc300;--background:#ffffff;--foreground:#171717;--primary:#171717;--panel-border:#17171718;--muted:#1717170c;--info:#0053c7;--sidebar-bg:#fdfdfd;--sidebar-accent:#1717170c;--sidebar-active-bg:#1717170c;--terminal-hover:#1717170c;--accent-a10:#006aff1a;--accent-a30:#006aff4d;--destructive-a15:#e02e2a26;--destructive-a20:#e02e2a33;--foreground-a2:#17171705;--foreground-a3:#17171708;--foreground-a4:#1717170a;--foreground-a5:#1717170d;--foreground-a7:#17171712;--foreground-a8:#17171714;--foreground-a9:#17171717;--foreground-a10:#1717171a;--foreground-a14:#17171724;--foreground-a30:#1717174d;--foreground-a78:#171717c7;--foreground-a95:#171717f2;--info-a15:#0053c726;--info-a40:#0053c766;--elevated-a60:#ffffff99;--elevated-a90:#ffffffe6}
+:root[data-darkmode="true"]{--shell:#000000;--bg:#000000;--surface:#000000;--elevated:#101010;--elevated-secondary:#171717;--dialog-bg:#0e0e0e;--input-bg:#101010f5;--select-bg:#ededed06;--callout:#171717f5;--text:#ededed;--text-tertiary:#ededed71;--nav-text:#edededd9;--border:#ededed11;--hover:#ededed10;--soft:#ededed0c;--soft-hover:#ededed18;--brand:#ededed;--accent:#006efe;--on-accent:#ffffff;--link:#539dfe;--ring:#539dfeb6;--success-surface:#08180e;--warning-surface:#28150b;--danger-surface:#281010;--info-surface:#001c40;--info-surface-fg:#338bfe;--tooltip-bg:#101010;--tooltip-fg:#ededed;--scrim:#00000099;--switch-off:#ededed18;--primary-foreground:#101010;--primary-hover:#dcdcdc;--panel-bg:#080808;--muted-foreground:#edededa0;--input:#ededed21;--terminal-bg:#0b0b0b;--success:#40c977;--success-solid:#008635;--success-surface-fg:#04b84c;--warning:#ff8549;--warning-surface-fg:#ff8549;--danger-solid:#e02e2a;--danger-soft:#ff67641a;--danger-surface-fg:#fa423e;--destructive:#ff6764;--chart-blue:#006efe;--chart-green:#40c977;--chart-red:#ff6764;--chart-orange:#fb6a22;--chart-yellow:#ffd240;--background:#000000;--foreground:#ededed;--primary:#ededed;--panel-border:#ededed11;--muted:#ededed0c;--info:#539dfe;--sidebar-bg:#000000;--sidebar-accent:#ededed10;--sidebar-active-bg:#ededed10;--terminal-hover:#ededed10;--accent-a10:#006efe1a;--accent-a30:#006efe4d;--destructive-a15:#ff676426;--destructive-a20:#ff676433;--foreground-a2:#ededed05;--foreground-a3:#ededed08;--foreground-a4:#ededed0a;--foreground-a5:#ededed0d;--foreground-a7:#ededed12;--foreground-a8:#ededed14;--foreground-a9:#ededed17;--foreground-a10:#ededed1a;--foreground-a14:#ededed24;--foreground-a30:#ededed4d;--foreground-a78:#edededc7;--foreground-a95:#edededf2;--info-a15:#539dfe26;--info-a40:#539dfe66;--elevated-a60:#10101099;--elevated-a90:#101010e6}</style>
+		<link rel="icon" href="assets/luci-static/outline/images/favicon.svg" type="image/svg+xml">
+		<link rel="manifest" href="assets/luci-static/outline/images/site.webmanifest">
+		<script src="/cgi-bin/luci/admin/translations/en"></script>
+		
+	</head>
+
+	<body class="lang_en" data-page="admin-status-overview" data-asset-version=""><div id="outline-backdrop" aria-hidden="true" data-fit="fill" style="--backdrop-blur:48px;--backdrop-coat:0.9">
+			<div class="backdrop-image"></div>
+			<div class="backdrop-coat"></div>
+		</div>
+
+		<div id="sidebar" data-media="/luci-static/outline" data-logo="/luci-static/outline/images/logo.svg" data-hostname="CR6608"></div>
+		<script>
+			/* Pre-paint sidebar restore: menu-outline.js caches the rendered sidebar
+			   in sessionStorage; replay it synchronously here so the sidebar is in
+			   the first frame of every navigation instead of popping in after the
+			   menu XHR. menu-outline.js re-renders authoritatively once loaded. */
+			(function () {
+				/* Delegated (survives cache-restored links, which lose their JS
+				   handlers to innerHTML serialization): logging out must drop the
+				   cached menu so it isn't replayed into the next session. */
+				document.addEventListener('click', function (e) {
+					var t = e.target && e.target.closest ? e.target.closest('a.sidebar-logout') : null;
+					if (!t) return;
+					window.outlineSuppressSidebarCache = true;
+					try { sessionStorage.removeItem('outline.sidebar.cache'); } catch (err) {}
+				}, true);
+
+				try {
+					var raw = sessionStorage.getItem('outline.sidebar.cache');
+					if (!raw) return;
+					var cache = JSON.parse(raw);
+					var sb = document.getElementById('sidebar');
+					if (!sb || !cache || cache.v !== 8 || cache.lang !== document.documentElement.lang) return;
+
+					sb.innerHTML = cache.html;
+					/* The cached HTML holds the logo of the page that cached it --
+					   in the rail and in the panel's title row alike. */
+					var logo = sb.getAttribute('data-logo');
+					if (logo) sb.querySelectorAll('.sidebar-logo').forEach(function(img) { img.setAttribute('src', logo); });
+					sb.setAttribute('data-outline-built', '1');
+					sb.setAttribute('data-outline-restored', '1');
+
+					/* The cached HTML carries the previous page's active highlight —
+					   recompute it for the current URL (longest link-path prefix wins,
+					   mirroring menu-outline's dispatchpath matching). */
+					var stale = sb.querySelectorAll('.active, .is-shown, .is-open');
+					for (var i = 0; i < stale.length; i++) stale[i].classList.remove('active', 'is-shown', 'is-open');
+
+					var links = sb.querySelectorAll('a.sidebar-sub-link, a.sidebar-nav-parent, a.sidebar-logout');
+					var path = location.pathname;
+					var best = null, bestLen = -1;
+					for (var j = 0; j < links.length; j++) {
+						var p = links[j].pathname;
+						if ((path === p || path.indexOf(p + '/') === 0) && p.length > bestLen) {
+							best = links[j];
+							bestLen = p.length;
+						}
+					}
+					if (best) {
+						var sub = best.closest('.sidebar-sub-item');
+						if (sub) {
+							sub.classList.add('active');
+							var acc = best.closest('.sidebar-accordion-item');
+							if (acc) {
+								/* The current section unfolds (the others only if the
+								   visitor opened them). */
+								acc.classList.add('active');
+								var groups = sb.querySelectorAll('.sidebar-accordion-item');
+								for (var g = 0; g < groups.length; g++) {
+									var on = groups[g] === acc || groups[g].hasAttribute('data-user');
+									groups[g].setAttribute('data-open', on ? 'true' : 'false');
+									var lbl = groups[g].querySelector('.sidebar-group-label');
+									if (lbl) lbl.setAttribute('aria-expanded', on ? 'true' : 'false');
+								}
+							}
+						} else if (best.classList.contains('sidebar-logout')) {
+							best.classList.add('active');
+						} else {
+							var item = best.closest('.sidebar-nav-item');
+							if (item) item.classList.add('active');
+						}
+						/* The rail button of the section that holds the page. */
+						var owner = best.closest('[data-section]');
+						var railItem = owner && sb.querySelector('.sidebar-rail-item[data-section="' + owner.getAttribute('data-section') + '"]');
+						if (railItem) railItem.classList.add('active');
+						/* The panel shows that section only. */
+						var shown = owner ? sb.querySelectorAll('[data-section="' + owner.getAttribute('data-section') + '"]') : [];
+						for (var s2 = 0; s2 < shown.length; s2++) shown[s2].classList.add('is-shown');
+					}
+
+					var nav = sb.querySelector('.sidebar-nav');
+					if (nav) nav.scrollTop = cache.scroll || 0;
+				} catch (e) {
+					try { sessionStorage.removeItem('outline.sidebar.cache'); } catch (e2) {}
+				}
+			})();
+		</script><svg id="chart-dither" aria-hidden="true" width="0" height="0" style="position:absolute"><defs><pattern id="dither-blue" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" style="fill:var(--chart-blue)"></rect><rect x="2" y="2" width="1.5" height="1.5" style="fill:var(--chart-blue)"></rect></pattern><pattern id="dither-green" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" style="fill:var(--chart-green)"></rect><rect x="2" y="2" width="1.5" height="1.5" style="fill:var(--chart-green)"></rect></pattern><pattern id="dither-red" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" style="fill:var(--chart-red)"></rect><rect x="2" y="2" width="1.5" height="1.5" style="fill:var(--chart-red)"></rect></pattern><pattern id="dither-orange" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" style="fill:var(--chart-orange)"></rect><rect x="2" y="2" width="1.5" height="1.5" style="fill:var(--chart-orange)"></rect></pattern><pattern id="dither-yellow" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" style="fill:var(--chart-yellow)"></rect><rect x="2" y="2" width="1.5" height="1.5" style="fill:var(--chart-yellow)"></rect></pattern></defs></svg>
+
+		<div id="sidebar-overlay"></div>
+
+
+		<div id="main-wrapper">
+			<div class="content-card">
+				<header class="card-header">
+					<div class="card-header-left">
+						<button id="sidebar-hamburger" class="topbar-hamburger" type="button" aria-label="Navigation">
+							<img src="assets/luci-static/outline/icons/menu.svg" width="18" height="18" alt="">
+						</button>
+						<nav class="topbar-breadcrumb" id="topbar-breadcrumb" aria-label="Navigation"></nav><a class="topbar-brand" href="/">
+							<img src="assets/luci-static/outline/images/logo.svg" width="20" height="20" alt="">
+							<span>CR6608</span>
+						</a>
+					</div>
+					<div class="card-header-right"><div id="indicators" class="topbar-indicators"><span data-indicator="poll-status" data-clickable="true" data-style="active">Refreshing</span></div>
+					</div>
+				</header>
+
+				<div id="maincontent" tabindex="-1">
+
+
+				<noscript>
+					<div class="alert-message warning">
+						<h4>JavaScript required!</h4>
+						<p>You must enable JavaScript in your browser or LuCI will not work properly.</p>
+					</div>
+				</noscript>
+
+				<div id="tabmenu" style="display:none"></div>
+
+<script>
+	L = new LuCI({ "media": "\/luci-static\/outline", "resource": "\/luci-static\/resources", "scriptname": "\/cgi-bin\/luci", "pathinfo": "\/admin\/status\/overview", "documentroot": "\/www", "requestpath": [ "admin", "status", "overview" ], "dispatchpath": [ "admin", "status", "overview" ], "pollinterval": 5, "ubuspath": "\/ubus\/", "sessionid": "38dc5d6ff420e4e2c2f8ed1edef5a7f6", "token": "652abb49e62a06afca9b97442b2eab0a", "nodespec": { "satisfied": true, "action": { "type": "template", "path": "admin_status\/index" }, "depends": { "acl": [ "luci-mod-status-index" ] }, "order": 1, "title": "Overview", "readonly": false }, "apply_rollback": 90, "apply_holdoff": 4, "apply_timeout": 5, "apply_display": 1.5, "rollback_token": null });
+</script>
+
+<h2 name="content">Status</h2>
+
+<div id="view"><div class="cbi-section fade-in" style=""><h3>System</h3><div><table class="table"><tr class="tr"><td class="td left" width="33%">Hostname</td><td class="td left">CR6608</td></tr><tr class="tr"><td class="td left" width="33%">Model</td><td class="td left">Xiaomi Mi Router CR6608</td></tr><tr class="tr"><td class="td left" width="33%">Architecture</td><td class="td left">MediaTek MT7621 ver:1 eco:3</td></tr><tr class="tr"><td class="td left" width="33%">Target Platform</td><td class="td left">ramips/mt7621</td></tr><tr class="tr"><td class="td left" width="33%">Firmware Version</td><td class="td left">OpenWrt 24.10-SNAPSHOT r29306-34fa4b1af5 / LuCI openwrt-24.10 branch 26.301.70438~aa4865e</td></tr><tr class="tr"><td class="td left" width="33%">Kernel Version</td><td class="td left">6.6.159</td></tr><tr class="tr"><td class="td left" width="33%">Local Time</td><td class="td left">2026-12-08 18:11:48</td></tr><tr class="tr"><td class="td left" width="33%">Uptime</td><td class="td left">6d 2h 58m 28s</td></tr><tr class="tr"><td class="td left" width="33%">Load Average</td><td class="td left">0.19, 0.18, 0.15</td></tr></table></div></div><div class="cbi-section fade-in" style=""><h3>Memory</h3><div><table class="table"><tr class="tr"><td class="td left" width="33%">Total Available</td><td class="td left"><div class="cbi-progressbar" title="163.84 MiB / 256.00 MiB (63%)"><div style="width:63.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">Used</td><td class="td left"><div class="cbi-progressbar" title="117.76 MiB / 256.00 MiB (46%)"><div style="width:46.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">Buffered</td><td class="td left"><div class="cbi-progressbar" title="9.14 MiB / 256.00 MiB (3%)"><div style="width:3.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">Cached</td><td class="td left"><div class="cbi-progressbar" title="51.20 MiB / 256.00 MiB (19%)"><div style="width:19.00%"></div></div></td></tr></table></div></div><div class="cbi-section fade-in" style=""><h3>Storage</h3><div><table class="table"><tr class="tr"><td class="td left" width="33%">Disk space</td><td class="td left"><div class="cbi-progressbar" title="19.59 MiB / 96.00 MiB (20%)"><div style="width:20.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">Temp space</td><td class="td left"><div class="cbi-progressbar" title="2.42 MiB / 128.00 MiB (1%)"><div style="width:1.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">shm (/dev/shm)</td><td class="td left"><div class="cbi-progressbar" title="120.00 KiB / 64.00 MiB (0%)"><div style="width:0.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">/dev/root (/etc/resolv.conf)</td><td class="td left"><div class="cbi-progressbar" title="57.76 GiB / 144.35 GiB (40%)"><div style="width:40.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">/dev/root (/etc/hostname)</td><td class="td left"><div class="cbi-progressbar" title="57.76 GiB / 144.35 GiB (40%)"><div style="width:40.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">/dev/root (/etc/hosts)</td><td class="td left"><div class="cbi-progressbar" title="57.76 GiB / 144.35 GiB (40%)"><div style="width:40.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">tmpfs (/proc/acpi)</td><td class="td left"><div class="cbi-progressbar" title="0 B / 4.00 KiB (0%)"><div style="width:0.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">tmpfs (/proc/interrupts)</td><td class="td left"><div class="cbi-progressbar" title="0 B / 64.00 MiB (0%)"><div style="width:0.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">tmpfs (/proc/kcore)</td><td class="td left"><div class="cbi-progressbar" title="0 B / 64.00 MiB (0%)"><div style="width:0.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">tmpfs (/proc/keys)</td><td class="td left"><div class="cbi-progressbar" title="0 B / 64.00 MiB (0%)"><div style="width:0.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">tmpfs (/proc/latency_stats)</td><td class="td left"><div class="cbi-progressbar" title="0 B / 64.00 MiB (0%)"><div style="width:0.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">tmpfs (/proc/scsi)</td><td class="td left"><div class="cbi-progressbar" title="0 B / 4.00 KiB (0%)"><div style="width:0.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">tmpfs (/proc/timer_list)</td><td class="td left"><div class="cbi-progressbar" title="0 B / 64.00 MiB (0%)"><div style="width:0.00%"></div></div></td></tr><tr class="tr"><td class="td left" width="33%">tmpfs (/sys/firmware)</td><td class="td left"><div class="cbi-progressbar" title="0 B / 4.00 KiB (0%)"><div style="width:0.00%"></div></div></td></tr></table></div></div><div class="cbi-section fade-in" style=""><h3>Port status</h3><div><div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(70px, 1fr));margin-bottom:1em"><div class="ifacebox" style="margin:.25em;min-width:70px;max-width:100px"><div class="ifacebox-head" style="font-weight:bold">lan1</div><div class="ifacebox-body"><img src="assets/luci-static/resources/icons/port_up.svg"><br><span title="Speed: 10000 Mibit/s, Duplex: full">10 GbE</span></div><div class="ifacebox-head cbi-tooltip-container" style="display:flex"><div class="zonebadge" style="cursor:help;flex:1;height:3px;opacity:1;--zone-color-rgb:144, 240, 144; background-color:rgb(var(--zone-color-rgb))"></div><span class="cbi-tooltip left">Part of network:<br><span class="ifacebadge" style="margin:.125em 0"><span class="zonebadge" title="Part of zone lan" style="--zone-color-rgb:144, 240, 144; background-color:rgb(var(--zone-color-rgb))"> </span> lan: <img title="Bridge: &quot;br-lan&quot;" src="assets/luci-static/resources/icons/bridge.svg"></span></span></div><div class="ifacebox-body"><div class="cbi-tooltip-container" style="text-align:left;font-size:80%">▲ 3.0 KiB<br>▼ 726 B<span class="cbi-tooltip"><span><span class="nowrap"><strong>Received bytes: </strong>726 B</span><br><span class="nowrap"><strong>Received packets: </strong>9 Pkts.</span><br><span class="nowrap"><strong>Received multicast: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Receive errors: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Receive dropped: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Transmitted bytes: </strong>3.00 KiB</span><br><span class="nowrap"><strong>Transmitted packets: </strong>37 Pkts.</span><br><span class="nowrap"><strong>Transmit errors: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Transmit dropped: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Collisions seen: </strong>0</span></span></span></div></div></div><div class="ifacebox" style="margin:.25em;min-width:70px;max-width:100px"><div class="ifacebox-head" style="font-weight:bold">lan2</div><div class="ifacebox-body"><img src="assets/luci-static/resources/icons/port_up.svg"><br><span title="Speed: 10000 Mibit/s, Duplex: full">10 GbE</span></div><div class="ifacebox-head cbi-tooltip-container" style="display:flex"><div class="zonebadge" style="cursor:help;flex:1;height:3px;opacity:1;--zone-color-rgb:144, 240, 144; background-color:rgb(var(--zone-color-rgb))"></div><span class="cbi-tooltip left">Part of network:<br><span class="ifacebadge" style="margin:.125em 0"><span class="zonebadge" title="Part of zone lan" style="--zone-color-rgb:144, 240, 144; background-color:rgb(var(--zone-color-rgb))"> </span> lan: <img title="Bridge: &quot;br-lan&quot;" src="assets/luci-static/resources/icons/bridge.svg"></span></span></div><div class="ifacebox-body"><div class="cbi-tooltip-container" style="text-align:left;font-size:80%">▲ 3.0 KiB<br>▼ 726 B<span class="cbi-tooltip"><span><span class="nowrap"><strong>Received bytes: </strong>726 B</span><br><span class="nowrap"><strong>Received packets: </strong>9 Pkts.</span><br><span class="nowrap"><strong>Received multicast: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Receive errors: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Receive dropped: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Transmitted bytes: </strong>3.00 KiB</span><br><span class="nowrap"><strong>Transmitted packets: </strong>37 Pkts.</span><br><span class="nowrap"><strong>Transmit errors: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Transmit dropped: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Collisions seen: </strong>0</span></span></span></div></div></div><div class="ifacebox" style="margin:.25em;min-width:70px;max-width:100px"><div class="ifacebox-head" style="font-weight:bold">lan3</div><div class="ifacebox-body"><img src="assets/luci-static/resources/icons/port_up.svg"><br><span title="Speed: 10000 Mibit/s, Duplex: full">10 GbE</span></div><div class="ifacebox-head cbi-tooltip-container" style="display:flex"><div class="zonebadge" style="cursor:help;flex:1;height:3px;opacity:1;--zone-color-rgb:144, 240, 144; background-color:rgb(var(--zone-color-rgb))"></div><span class="cbi-tooltip left">Part of network:<br><span class="ifacebadge" style="margin:.125em 0"><span class="zonebadge" title="Part of zone lan" style="--zone-color-rgb:144, 240, 144; background-color:rgb(var(--zone-color-rgb))"> </span> lan: <img title="Bridge: &quot;br-lan&quot;" src="assets/luci-static/resources/icons/bridge.svg"></span></span></div><div class="ifacebox-body"><div class="cbi-tooltip-container" style="text-align:left;font-size:80%">▲ 2.8 KiB<br>▼ 726 B<span class="cbi-tooltip"><span><span class="nowrap"><strong>Received bytes: </strong>726 B</span><br><span class="nowrap"><strong>Received packets: </strong>9 Pkts.</span><br><span class="nowrap"><strong>Received multicast: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Receive errors: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Receive dropped: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Transmitted bytes: </strong>2.80 KiB</span><br><span class="nowrap"><strong>Transmitted packets: </strong>35 Pkts.</span><br><span class="nowrap"><strong>Transmit errors: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Transmit dropped: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Collisions seen: </strong>0</span></span></span></div></div></div><div class="ifacebox" style="margin:.25em;min-width:70px;max-width:100px"><div class="ifacebox-head" style="font-weight:bold">wan</div><div class="ifacebox-body"><img src="assets/luci-static/resources/icons/port_up.svg"><br><span title="Speed: 10000 Mibit/s, Duplex: full">10 GbE</span></div><div class="ifacebox-head cbi-tooltip-container" style="display:flex"><div class="zonebadge" style="cursor:help;flex:1;height:3px;opacity:1;--zone-color-rgb:240, 144, 144; background-color:rgb(var(--zone-color-rgb))"></div><span class="cbi-tooltip left">Part of networks:<br><span class="ifacebadge" style="margin:.125em 0"><span class="zonebadge" title="Part of zone wan" style="--zone-color-rgb:240, 144, 144; background-color:rgb(var(--zone-color-rgb))"> </span> wan: <img title="Ethernet Adapter: &quot;wan&quot;" src="assets/luci-static/resources/icons/ethernet.svg"></span><br><span class="ifacebadge" style="margin:.125em 0"><span class="zonebadge" title="No zone assigned" style="--zone-color-rgb:238, 238, 238; background-color:rgb(var(--zone-color-rgb))"> </span> wan6: <img title="Ethernet Adapter: &quot;wan&quot;" src="assets/luci-static/resources/icons/ethernet.svg"></span></span></div><div class="ifacebox-body"><div class="cbi-tooltip-container" style="text-align:left;font-size:80%">▲ 1.8 KiB<br>▼ 726 B<span class="cbi-tooltip"><span><span class="nowrap"><strong>Received bytes: </strong>726 B</span><br><span class="nowrap"><strong>Received packets: </strong>9 Pkts.</span><br><span class="nowrap"><strong>Received multicast: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Receive errors: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Receive dropped: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Transmitted bytes: </strong>1.85 KiB</span><br><span class="nowrap"><strong>Transmitted packets: </strong>20 Pkts.</span><br><span class="nowrap"><strong>Transmit errors: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Transmit dropped: </strong>0 Pkts.</span><br><span class="nowrap"><strong>Collisions seen: </strong>0</span></span></span></div></div></div></div></div></div><div class="cbi-section fade-in" style=""><h3>Network</h3><div><div class="network-status-table"><div class="ifacebox"><div class="ifacebox-head center active"><strong>IPv4 Upstream</strong></div><div class="ifacebox-body left"><span><span class="nowrap"><strong>Protocol: </strong>Static address</span><br><span class="nowrap"><strong>Address: </strong>203.0.113.2/24</span><br><span class="nowrap"><strong>Gateway: </strong>203.0.113.1</span><br><span class="nowrap"><strong>DNS: </strong>1.1.1.1</span><br><span class="nowrap"><strong>DNS: </strong>8.8.8.8</span><br><span class="nowrap"><strong>Connected: </strong>0h 0m 37s</span></span><div><span class="ifacebadge"><img src="assets/luci-static/resources/icons/ethernet.svg" title=""><span><span class="nowrap"><strong>Device: </strong>Ethernet Adapter: "wan"</span><br><span class="nowrap"><strong>MAC address: </strong>AE:DF:25:34:B5:A4</span></span></span></div></div></div></div><table class="table"><tr class="tr"><td class="td left" width="33%">Active Connections</td><td class="td left"><div class="cbi-progressbar" title="0 / 262144 (0%)"><div style="width:0.00%"></div></div></td></tr></table></div></div><div class="cbi-section fade-in" style=""><div><h3>Active DHCP Leases</h3><table id="status_leases" class="table lases" data-idref="81dca0cc"><tr class="tr table-titles"><th class="th" data-sortable-row="true">Hostname</th><th class="th" data-sortable-row="true">IPv4 address</th><th class="th" data-sortable-row="true">MAC address</th><th class="th" data-sortable-row="true">Lease time remaining</th><th class="th cbi-section-actions">Static Lease</th></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Hostname">Galaxy-S24-Plus</td><td class="td" data-title="IPv4 address">192.168.1.101</td><td class="td" data-title="MAC address">AA:BB:CC:11:22:01</td><td class="td" data-title="Lease time remaining">11h 59m 23s</td><td class="td cbi-section-actions" data-title="Static Lease"><button class="cbi-button cbi-button-apply">Set Static</button></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Hostname">MacBook-Pro-M3</td><td class="td" data-title="IPv4 address">192.168.1.102</td><td class="td" data-title="MAC address">AA:BB:CC:11:22:02</td><td class="td" data-title="Lease time remaining">11h 59m 23s</td><td class="td cbi-section-actions" data-title="Static Lease"><button class="cbi-button cbi-button-apply">Set Static</button></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Hostname">Archcraft-Laptop</td><td class="td" data-title="IPv4 address">192.168.1.103</td><td class="td" data-title="MAC address">AA:BB:CC:11:22:03</td><td class="td" data-title="Lease time remaining">11h 59m 23s</td><td class="td cbi-section-actions" data-title="Static Lease"><button class="cbi-button cbi-button-apply">Set Static</button></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Hostname">LG-OLED-TV</td><td class="td" data-title="IPv4 address">192.168.1.104</td><td class="td" data-title="MAC address">AA:BB:CC:11:22:04</td><td class="td" data-title="Lease time remaining">11h 59m 23s</td><td class="td cbi-section-actions" data-title="Static Lease"><button class="cbi-button cbi-button-apply">Set Static</button></td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Hostname">Synology-NAS</td><td class="td" data-title="IPv4 address">192.168.1.20</td><td class="td" data-title="MAC address">AA:BB:CC:11:22:10</td><td class="td" data-title="Lease time remaining">11h 59m 23s</td><td class="td cbi-section-actions" data-title="Static Lease"><button class="cbi-button cbi-button-apply" disabled="true">Set Static</button></td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Hostname">Home-Assistant</td><td class="td" data-title="IPv4 address">192.168.1.40</td><td class="td" data-title="MAC address">AA:BB:CC:11:22:12</td><td class="td" data-title="Lease time remaining">11h 59m 23s</td><td class="td cbi-section-actions" data-title="Static Lease"><button class="cbi-button cbi-button-apply" disabled="true">Set Static</button></td></tr></table><h3>Active DHCPv6 Leases</h3><table id="status_leases6" class="table leases6" data-idref="c4b1dad9"><tr class="tr table-titles"><th class="th">Host</th><th class="th">IPv6 address</th><th class="th">DUID</th><th class="th">Lease time remaining</th><th class="th cbi-section-actions">Static Lease</th></tr><tr class="tr placeholder"><td class="td"><em>There are no active leases</em></td></tr></table></div></div><div class="cbi-section" style="display:none"><h3>DSL</h3><div></div></div><div class="cbi-section" style="display:none"><h3>Wireless</h3><div></div></div><div class="cbi-section fade-in" style=""><h3>Dynamic DNS</h3><div><table class="table" data-idref="cb3fa150"><tr class="tr table-titles"><th class="th" data-sortable-row="true">Configuration</th><th class="th" data-sortable-row="true">Next Update</th><th class="th" data-sortable-row="true">Lookup Hostname</th><th class="th" data-sortable-row="true">Registered IP</th><th class="th" data-sortable-row="true">Network</th></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Configuration">myddns_ipv4</td><td class="td" data-title="Next Update">Stopped</td><td class="td" data-title="Lookup Hostname">yourhost.example.com</td><td class="td" data-title="Registered IP">No Data</td><td class="td" data-title="Network">IPv4 / wan</td></tr><tr class="tr cbi-rowstyle-2"><td class="td" data-title="Configuration">myddns_ipv6</td><td class="td" data-title="Next Update">Stopped</td><td class="td" data-title="Lookup Hostname">yourhost.example.com</td><td class="td" data-title="Registered IP">No Data</td><td class="td" data-title="Network">IPv6 / wan6</td></tr><tr class="tr cbi-rowstyle-1"><td class="td" data-title="Configuration">cloudflare</td><td class="td" data-title="Next Update">Stopped</td><td class="td" data-title="Lookup Hostname">router.vudubai.vn</td><td class="td" data-title="Registered IP">No Data</td><td class="td" data-title="Network">IPv4 / wan</td></tr></table></div></div><div class="cbi-section fade-in" style=""><h3>Active UPnP IGD &amp; PCP/NAT-PMP Port Maps</h3><div><table class="table" id="upnp_status_table" data-idref="74c6877e"><tr class="tr table-titles"><th class="th">Client Name</th><th class="th">Client Address</th><th class="th">Client Port</th><th class="th">External Port</th><th class="th">Protocol</th><th class="th right">Expires</th><th class="th">Description</th><th class="th cbi-section-actions"></th></tr><tr class="tr placeholder"><td class="td"><em>There are no active port maps.</em></td></tr></table></div></div></div>
+
+<script>
+function progressbar(query, value, max, byte)
+{
+	var pg = document.querySelector(query),
+	    vn = parseInt(value) || 0,
+	    mn = parseInt(max) || 100,
+	    fv = byte ? String.format('%1024.2mB', value) : value,
+	    fm = byte ? String.format('%1024.2mB', max) : max,
+	    pc = Math.floor((100 / mn) * vn);
+
+	if (pg) {
+		pg.firstElementChild.style.width = pc + '%';
+		pg.setAttribute('title', '%s / %s (%d%%)'.format(fv, fm, pc));
+	}
+}
+
+function renderBox(title, active, childs) {
+	childs = childs || [];
+	childs.unshift(L.itemlist(E('span'), [].slice.call(arguments, 3)));
+
+	return E('div', { class: 'ifacebox' }, [
+		E('div', { class: 'ifacebox-head center ' + (active ? 'active' : '') },
+			E('strong', title)),
+		E('div', { class: 'ifacebox-body left' }, childs)
+	]);
+}
+
+function renderBadge(icon, title) {
+	return E('span', { class: 'ifacebadge' }, [
+		E('img', { src: icon, title: title || '' }),
+		L.itemlist(E('span'), [].slice.call(arguments, 2))
+	]);
+}
+
+</script>
+
+<div class="includes fade-in" style="">
+</div>
+
+<script>
+	L.require('ui').then(function(ui) {
+		ui.instantiateView('status/index');
+	});
+</script>
+
+
+
+      </div>
+    </div>
+    </div>
+
+    <script>
+      window.OutlineSidebar = null;
+      L.require('sidebar-outline').then(function (m) {
+        window.OutlineSidebar = m;
+      });
+      L.require('menu-outline').then(function () {
+        if (window.navigation) L.require('router-outline');
+      });
+      /* The view's loader shimmers on the clock, as the sign-in page's
+         "Loading view…" does, so the line carries on from it -- here, and
+         each time LuCI.view puts a fresh one in (a load, a router swap). */
+      (function () {
+        var main = document.getElementById('maincontent');
+        var seen = null;
+        var sync = function () {
+          var el = document.querySelector('#view > .spinning:first-child');
+          if (!el || el === seen || !el.getAnimations) return;
+          seen = el;
+          el.getAnimations().forEach(function (a) {
+            if (a.animationName === 'outline-shimmer')
+              a.currentTime = (performance.timeOrigin + performance.now()) % 1800;
+          });
+        };
+        sync();
+        if (main) new MutationObserver(sync).observe(main, { childList: true, subtree: true });
+      })();
+      /* What the static site root (/www/outline.html) draws its card from;
+         sysauth.ut keeps the same keys. login.css is deployed with
+         main.css, so main's version names it too. */
+      try {
+        var sb = document.getElementById('sidebar');
+        var main = document.querySelector('link[data-luci-shell][href*="/main.css"]');
+        var palette = document.getElementById('outline-appearance');
+        /* The root's "came from me" mark is the login's; landing in LuCI
+           with a session, nothing takes it, so it must not wait here for
+           a later login in this tab. */
+        sessionStorage.removeItem('outline.from-root');
+        localStorage.setItem('outline.dark', document.documentElement.getAttribute('data-darkmode') || 'false');
+        if (sb) {
+          localStorage.setItem('outline.host', sb.getAttribute('data-hostname'));
+          localStorage.setItem('outline.logo', sb.getAttribute('data-logo'));
+        }
+        if (main) localStorage.setItem('outline.css', main.getAttribute('href').replace('/main.css', '/login.css'));
+        if (palette) localStorage.setItem('outline.appearance', palette.textContent);
+        /* The backdrop as rendered (picture, blur, coat, position). */
+        var bd = document.getElementById('outline-backdrop');
+        if (bd && document.documentElement.hasAttribute('data-backdrop')) localStorage.setItem('outline.backdrop', bd.outerHTML);
+        else localStorage.removeItem('outline.backdrop');
+      } catch (e) {}
+    </script>
+  
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog" aria-modal="true"></div></div><div class="cbi-tooltip"></div><script>
+try { history.pushState = () => {}; history.replaceState = () => {}; } catch {}
+window.fetch = async () => new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
+window.L = window.L || {
+  env: { requestpath: [], mediaurlbase: "assets/luci-static" },
+  uci: { get: () => null, sections: () => [], load: async () => ({}) },
+  rpc: { declare: () => async () => ({}) },
+  ui: { addNotification: (t, m) => console.log(t, m) }
+};
+const ROUTES = {"/admin/status/overview":"mobile-menu","/admin/status/routes":"routes","/admin/status/logs":"syslog","/admin/status/processes":"processes","/admin/status/realtime":"realtime","/admin/network/network":"iface-modal","/admin/network/wireless":"wireless","/admin/network/dhcp":"dhcp","/admin/network/hosts":"hosts","/admin/network/routes":"static-routes","/admin/network/firewall":"firewall","/admin/network/firewall/forwards":"fw-forwards","/admin/network/firewall/rules":"fw-rules","/admin/network/sqm":"sqm","/admin/network/diagnostics":"diagnostics","/admin/system/system":"dropdown","/admin/system/admin":"admin","/admin/system/package-manager":"packages","/admin/system/startup":"startup","/admin/system/crontab":"crontab","/admin/system/flash":"flash","/admin/services/upnp":"upnp","/admin/services/ddns":"ddns","/admin/services/wol":"wol"};
+function resolvePage(href) {
+  if (!href) return null;
+  for (const [r, targetId] of Object.entries(ROUTES)) {
+    if (href.endsWith(r)) return targetId;
+  }
+  if (href.endsWith("/logout")) return "login";
+  return null;
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[href], [data-orig-href]");
+  if (link) {
+    const orig = link.getAttribute("data-orig-href") || link.getAttribute("href") || "";
+    const targetId = resolvePage(orig);
+    e.preventDefault();
+    e.stopPropagation();
+    if (targetId) {
+      window.parent.postMessage({ type: "nav-page", id: targetId }, "*");
+      location.href = targetId + ".html";
+    } else {
+      // Mở menu con nếu click vào mục cha trên thanh điều hướng
+      const parentLi = link.closest("li");
+      if (parentLi) parentLi.classList.toggle("active");
+    }
+    return;
+  }
+  const tab = e.target.closest(".tabs > li, .cbi-tabmenu > li");
+  if (tab && tab.parentElement) {
+    e.preventDefault();
+    [...tab.parentElement.children].forEach(li => li.classList.remove("active", "cbi-tab"));
+    tab.classList.add("active", "cbi-tab");
+    const idx = [...tab.parentElement.children].indexOf(tab);
+    const box = tab.closest(".cbi-map, .cbi-section, #maincontent");
+    const panes = box ? box.querySelectorAll("[data-tab]") : [];
+    panes.forEach((p, i) => p.style.display = i === idx ? "block" : "none");
+  }
+  const toggle = e.target.closest(".menu-toggle, .showSide, #menu-toggle, [aria-label*=\"menu\" i]");
+  if (toggle) {
+    e.preventDefault();
+    document.body.classList.toggle("menu-open");
+    const nav = document.querySelector(".main-left, nav, aside, .nav");
+    if (nav) nav.classList.toggle("active");
+  }
+}, true);
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "set-scheme") {
+    document.documentElement.setAttribute("data-theme", e.data.scheme);
+    document.documentElement.style.colorScheme = e.data.scheme;
+  }
+});
+</script></body></html>
